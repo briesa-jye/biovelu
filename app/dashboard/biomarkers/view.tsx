@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { askByCat, band, categories, markers, position, status, statusLabel } from "@/lib/data";
 import { Spark } from "@/components/charts";
+import Dropdown from "@/components/Dropdown";
 
 type Filter = "all" | "outside" | "within";
 type Sort = "outside" | "name" | "category";
@@ -61,20 +62,10 @@ export default function Biomarkers() {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search markers, e.g. ferritin" aria-label="Search markers" />
         </label>
-        <div className="seg" role="group" aria-label="Filter">
-          {([["all", `All ${markers.length}`], ["outside", `Outside range ${outsideCount}`], ["within", `Within range ${markers.length - outsideCount}`]] as const).map(([k, l]) => (
-            <button key={k} className={f === k ? "on" : ""} aria-pressed={f === k} onClick={() => setF(k)}>{l}</button>
-          ))}
-        </div>
-        <select className="select" value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort">
-          <option value="category">Sort: by category</option>
-          <option value="outside">Sort: outside range first</option>
-          <option value="name">Sort: A to Z</option>
-        </select>
-      </div>
-
-      <div className="filters">
-        {categories.map((x) => <button key={x} className={cat === x ? "on" : ""} aria-pressed={cat === x} onClick={() => setCat(x)}>{x}</button>)}
+        <Dropdown variant="pill" label="Category" value={cat} onChange={(v) => setCat(v as (typeof categories)[number])} options={categories.map((c) => ({ value: c, label: c === "All" ? "All categories" : c }))} />
+        <Dropdown variant="pill" label="Status" value={f} onChange={(v) => setF(v as Filter)} options={[{ value: "all", label: `All (${markers.length})` }, { value: "outside", label: `Outside range (${outsideCount})` }, { value: "within", label: `Within range (${markers.length - outsideCount})` }]} />
+        <Dropdown variant="pill" label="Sort" value={sort} onChange={(v) => setSort(v as Sort)} options={[{ value: "category", label: "By category" }, { value: "outside", label: "Outside range first" }, { value: "name", label: "A to Z" }]} />
+        {(cat !== "All" || f !== "all" || q) && <button className="linkbtn" onClick={() => { setCat("All"); setF("all"); setQ(""); }}>Clear filters</button>}
       </div>
 
       <div className="card mk-table">

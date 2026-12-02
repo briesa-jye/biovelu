@@ -7,6 +7,7 @@ import { useLocal } from "@/lib/store";
 import { useToast } from "@/components/toast";
 import { markers } from "@/lib/data";
 import GoalsForm from "@/components/GoalsForm";
+import Dropdown from "@/components/Dropdown";
 
 const tabs = ["Profile", "Goals & body", "Notifications", "Privacy & data"] as const;
 type Tab = (typeof tabs)[number];
@@ -67,9 +68,7 @@ export default function Settings() {
             <label htmlFor="e">Email</label>
             <input id="e" value={email} onChange={(e) => setEmail(e.target.value)} />
             <label>Main goal</label>
-            <div className="chips" style={{ marginTop: 0 }}>
-              {goalOptions.map((g) => <button type="button" key={g} className={`chip-btn ${goal === g ? "on" : ""}`} aria-pressed={goal === g} onClick={() => setGoal(g)}>{g}</button>)}
-            </div>
+            <Dropdown label="Main goal" value={goal} onChange={setGoal} options={goalOptions} />
             <label>Units</label>
             <div className="seg" style={{ justifySelf: "start" }} role="group" aria-label="Units">
               {(["metric", "imperial"] as const).map((u) => <button type="button" key={u} className={units === u ? "on" : ""} onClick={() => setUnits(u)}>{u === "metric" ? "Metric (kg, cm)" : "Imperial (lb, in)"}</button>)}

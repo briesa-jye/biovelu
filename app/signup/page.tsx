@@ -3,6 +3,7 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import AuthShell from "@/components/AuthShell";
+import Dropdown, { MultiDropdown } from "@/components/Dropdown";
 import { nameFromEmail, saveUser } from "@/lib/auth";
 import {
   achieveChoices, cmToFtIn, emptyProfile, fitnessLabels, ftInToCm, goalChoices, lbToKg, paceInfo, timeframes, trainingChoices, useProfile, kgToLb,
@@ -20,16 +21,8 @@ const asides = [
   { h: "Aim at something real.", p: "Tell us what you want to achieve and how much time you have. We'll shape a plan around it." },
 ];
 
-const toggle = (arr: string[], v: string, max = 99) => (arr.includes(v) ? arr.filter((x) => x !== v) : arr.length >= max ? arr : [...arr, v]);
 const num = (s: string) => { const n = parseFloat(s); return Number.isFinite(n) ? n : null; };
 
-function Chips({ options, value, onChange, max }: { options: string[]; value: string[]; onChange: (v: string[]) => void; max?: number }) {
-  return (
-    <div className="chips" style={{ marginTop: 0 }}>
-      {options.map((o) => <button type="button" key={o} className={`chip-btn ${value.includes(o) ? "on" : ""}`} aria-pressed={value.includes(o)} onClick={() => onChange(toggle(value, o, max))}>{o}</button>)}
-    </div>
-  );
-}
 function Seg<T extends string | number>({ options, value, onChange, label }: { options: { v: T; l: string }[]; value: T; onChange: (v: T) => void; label: string }) {
   return (
     <div className="seg su-seg" role="group" aria-label={label}>
@@ -162,7 +155,7 @@ function Flow() {
               <div><label htmlFor="dob">Date of birth</label><input id="dob" type="date" value={dob} onChange={(e) => setDob(e.target.value)} autoComplete="bday" /></div>
               <div>
                 <label>Sex</label>
-                <Seg label="Sex" value={sex} onChange={setSex} options={[{ v: "female", l: "Female" }, { v: "male", l: "Male" }, { v: "unspecified", l: "Prefer not to say" }]} />
+                <Dropdown label="Sex" value={sex} onChange={(v) => setSex(v as Profile["sex"])} placeholder="Select" options={[{ value: "female", label: "Female" }, { value: "male", label: "Male" }, { value: "unspecified", label: "Prefer not to say" }]} />
               </div>
             </div>
             <p className="su-hint">Your date of birth and sex help us show the right reference ranges and set sensible training and nutrition targets. They are never shown to anyone else.</p>
@@ -172,7 +165,7 @@ function Flow() {
         {step === 1 && (
           <>
             <label>What are your main goals? <span className="su-opt">Pick up to 3</span></label>
-            <Chips options={goalChoices} value={goals} onChange={setGoals} max={3} />
+            <MultiDropdown label="Main goals" placeholder="Select your goals" options={goalChoices} values={goals} onChange={setGoals} max={3} />
 
             <div className="su-split"><label>Your body</label>
               <Seg label="Units" value={units} onChange={switchUnits} options={[{ v: "metric", l: "kg · cm" }, { v: "imperial", l: "lb · ft" }]} />
@@ -188,23 +181,19 @@ function Flow() {
             </div>
 
             <label>What are you training right now?</label>
-            <Chips options={trainingChoices} value={training} onChange={(v) => setTraining(v.includes("Not training yet") && !training.includes("Not training yet") ? ["Not training yet"] : v.filter((x) => x !== "Not training yet"))} />
+            <MultiDropdown label="Current training" placeholder="Select what you do" options={trainingChoices} values={training} onChange={(v) => setTraining(v.includes("Not training yet") && !training.includes("Not training yet") ? ["Not training yet"] : v.filter((x) => x !== "Not training yet"))} />
 
             <div className="su-row">
-              <div><label>Training days per week</label><Seg label="Training days per week" value={days} onChange={setDays} options={[0, 1, 2, 3, 4, 5, 6, 7].map((n) => ({ v: n, l: String(n) }))} /></div>
-              <div><label>Experience</label><Seg label="Experience" value={exp} onChange={setExp} options={[{ v: "beginner", l: "Beginner" }, { v: "intermediate", l: "Intermediate" }, { v: "advanced", l: "Advanced" }]} /></div>
+              <div><label>Training days per week</label><Dropdown label="Training days per week" value={String(days)} onChange={(v) => setDays(+v)} options={[0, 1, 2, 3, 4, 5, 6, 7].map((n) => ({ value: String(n), label: n === 1 ? "1 day" : `${n} days` }))} /></div>
+              <div><label>Experience</label><Dropdown label="Experience" value={exp} onChange={(v) => setExp(v as Profile["experience"])} placeholder="Select" options={[{ value: "beginner", label: "Beginner", hint: "New, or under a year" }, { value: "intermediate", label: "Intermediate", hint: "1 to 3 years" }, { value: "advanced", label: "Advanced", hint: "3+ years" }]} /></div>
             </div>
 
             <div className="su-row">
-              <div><label htmlFor="job">Day to day you are</label>
-                <select id="job" className="select su-select" value={job} onChange={(e) => setJob(e.target.value)}>
-                  <option value="">Select</option><option>Mostly seated</option><option>On my feet a lot</option><option>Physically active job</option><option>Mix of both</option>
-                </select>
+              <div><label>Day to day you are</label>
+                <Dropdown label="Day to day" value={job} onChange={setJob} placeholder="Select" options={["Mostly seated", "On my feet a lot", "Physically active job", "Mix of both"]} />
               </div>
-              <div><label htmlFor="diet">How do you eat?</label>
-                <select id="diet" className="select su-select" value={diet} onChange={(e) => setDiet(e.target.value)}>
-                  <option value="">Select</option><option>No set diet</option><option>High protein</option><option>Mediterranean</option><option>Vegetarian</option><option>Vegan</option><option>Low carb</option><option>Other</option>
-                </select>
+              <div><label>How do you eat?</label>
+                <Dropdown label="How you eat" value={diet} onChange={setDiet} placeholder="Select" options={["No set diet", "High protein", "Mediterranean", "Vegetarian", "Vegan", "Low carb", "Other"]} />
               </div>
             </div>
             <div className="su-row">
@@ -216,12 +205,12 @@ function Flow() {
         {step === 2 && (
           <>
             <label>What do you want to achieve? <span className="su-opt">Pick any that apply</span></label>
-            <Chips options={achieveChoices} value={achieve} onChange={setAchieve} />
+            <MultiDropdown label="What you want to achieve" placeholder="Select what you want to achieve" options={achieveChoices} values={achieve} onChange={setAchieve} />
 
             <div className="su-row">
               <div><label htmlFor="tw">Goal weight <span className="su-opt">optional</span></label><div className="su-unit"><input id="tw" inputMode="decimal" placeholder={imperial ? "155" : "70"} value={target} onChange={(e) => setTarget(e.target.value)} /><span>{wu}</span></div></div>
-              <div><label htmlFor="tf">By when</label>
-                <select id="tf" className="select su-select" value={timeframe} onChange={(e) => setTimeframe(e.target.value)}>{timeframes.map(([l]) => <option key={l}>{l}</option>)}</select>
+              <div><label>By when</label>
+                <Dropdown label="By when" value={timeframe} onChange={setTimeframe} options={timeframes.map(([l]) => l)} />
               </div>
             </div>
 
@@ -240,11 +229,11 @@ function Flow() {
             </div>
 
             <div className="su-row">
-              <div><label>Days a week you want to train</label><Seg label="Days to train" value={trainDays} onChange={setTrainDays} options={[2, 3, 4, 5, 6].map((n) => ({ v: n, l: String(n) }))} /></div>
-              <div><label>Session length</label><Seg label="Session length" value={mins} onChange={setMins} options={[30, 45, 60, 90].map((n) => ({ v: n, l: `${n} min` }))} /></div>
+              <div><label>Days a week you want to train</label><Dropdown label="Days to train" value={String(trainDays)} onChange={(v) => setTrainDays(+v)} options={[2, 3, 4, 5, 6].map((n) => ({ value: String(n), label: `${n} days` }))} /></div>
+              <div><label>Session length</label><Dropdown label="Session length" value={String(mins)} onChange={(v) => setMins(+v)} options={[30, 45, 60, 90].map((n) => ({ value: String(n), label: `${n} minutes` }))} /></div>
             </div>
             <div><label>Equipment you have</label>
-              <Seg label="Equipment" value={equip} onChange={setEquip} options={[{ v: "Full gym", l: "Full gym" }, { v: "Home gym", l: "Home gym" }, { v: "Minimal", l: "A few weights" }, { v: "None", l: "Bodyweight only" }]} />
+              <Dropdown label="Equipment" value={equip} onChange={setEquip} placeholder="Select" options={[{ value: "Full gym", label: "Full gym" }, { value: "Home gym", label: "Home gym" }, { value: "Minimal", label: "A few weights" }, { value: "None", label: "Bodyweight only" }]} />
             </div>
 
             <label htmlFor="lim">Injuries or limits we should know about <span className="su-opt">optional</span></label>

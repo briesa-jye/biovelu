@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { fitnessLabels, goalChoices, kgToLb, lbToKg, paceInfo, timeframes, useProfile, type Profile } from "@/lib/profile";
 import { saveUser, useUser } from "@/lib/auth";
 import { useToast } from "@/components/toast";
+import Dropdown from "@/components/Dropdown";
 
 const num = (s: string) => { const n = parseFloat(s); return Number.isFinite(n) ? n : null; };
 
@@ -35,7 +36,7 @@ export default function GoalsForm() {
   return (
     <form className="card set-form" onSubmit={save} style={{ maxWidth: 720 }}>
       <label style={{ marginTop: 0 }}>Main goal</label>
-      <div className="chips" style={{ marginTop: 0 }}>{goalChoices.map((g) => <button type="button" key={g} className={`chip-btn ${d.goal === g ? "on" : ""}`} aria-pressed={d.goal === g} onClick={() => setD({ ...d, goal: g })}>{g}</button>)}</div>
+      <Dropdown label="Main goal" value={d.goal} onChange={(v) => setD({ ...d, goal: v })} options={goalChoices} />
 
       <div className="gf-row">
         <div><label htmlFor="gw">Current weight ({wu})</label><input id="gw" inputMode="decimal" value={d.weight} onChange={(e) => setD({ ...d, weight: e.target.value })} /></div>
@@ -47,15 +48,15 @@ export default function GoalsForm() {
       )}
 
       <div className="gf-row">
-        <div><label htmlFor="gtf">By when</label><select id="gtf" className="select" value={d.timeframe} onChange={(e) => setD({ ...d, timeframe: e.target.value })}>{timeframes.map(([l]) => <option key={l}>{l}</option>)}</select></div>
-        <div><label>Training days a week</label><div className="seg" role="group" aria-label="Training days">{[2, 3, 4, 5, 6].map((n) => <button type="button" key={n} className={d.days === n ? "on" : ""} onClick={() => setD({ ...d, days: n })}>{n}</button>)}</div></div>
-        <div><label>Session length</label><div className="seg" role="group" aria-label="Session length">{[30, 45, 60, 90].map((n) => <button type="button" key={n} className={d.mins === n ? "on" : ""} onClick={() => setD({ ...d, mins: n })}>{n}</button>)}</div></div>
+        <div><label>By when</label><Dropdown label="By when" value={d.timeframe} onChange={(v) => setD({ ...d, timeframe: v })} options={timeframes.map(([l]) => l)} /></div>
+        <div><label>Training days a week</label><Dropdown label="Training days a week" value={String(d.days)} onChange={(v) => setD({ ...d, days: +v })} options={[2, 3, 4, 5, 6].map((n) => ({ value: String(n), label: `${n} days` }))} /></div>
+        <div><label>Session length</label><Dropdown label="Session length" value={String(d.mins)} onChange={(v) => setD({ ...d, mins: +v })} options={[30, 45, 60, 90].map((n) => ({ value: String(n), label: `${n} minutes` }))} /></div>
       </div>
 
       <div className="gf-row">
         <div><label htmlFor="gfn">Fitness today</label><input id="gfn" type="range" min={1} max={5} value={d.fitNow} onChange={(e) => setD({ ...d, fitNow: +e.target.value })} style={{ padding: 0, accentColor: "#080808" }} /><small className="gf-s">{fitnessLabels[d.fitNow - 1]}</small></div>
         <div><label htmlFor="gft">Fitness target</label><input id="gft" type="range" min={1} max={5} value={d.fitTarget} onChange={(e) => setD({ ...d, fitTarget: +e.target.value })} style={{ padding: 0, accentColor: "#080808" }} /><small className="gf-s">{fitnessLabels[d.fitTarget - 1]}</small></div>
-        <div><label htmlFor="geq">Equipment</label><select id="geq" className="select" value={d.equipment} onChange={(e) => setD({ ...d, equipment: e.target.value })}><option value="">Select</option><option>Full gym</option><option>Home gym</option><option>Minimal</option><option>None</option></select></div>
+        <div><label>Equipment</label><Dropdown label="Equipment" value={d.equipment} onChange={(v) => setD({ ...d, equipment: v })} placeholder="Select" options={[{ value: "Full gym", label: "Full gym" }, { value: "Home gym", label: "Home gym" }, { value: "Minimal", label: "A few weights" }, { value: "None", label: "Bodyweight only" }]} /></div>
       </div>
       <div style={{ marginTop: 20 }}><button className="btn btn-dark" type="submit">Save changes</button></div>
     </form>

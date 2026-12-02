@@ -5,6 +5,7 @@ import { dataTypeInfo, providerById, providers, type DataType, type Provider } f
 import { timeAgo as ta0, useConnections, useNow, type Connection } from "@/lib/integrations/useConnections";
 import ConnectWizard from "@/components/ConnectWizard";
 import { useToast } from "@/components/toast";
+import Dropdown from "@/components/Dropdown";
 
 const statusText = { connected: "Connected", syncing: "Syncing…", needs_reauth: "Reconnect needed" } as const;
 const errorText: Record<string, string> = {
@@ -102,9 +103,7 @@ export default function Integrations() {
           {contested.length === 0 ? <p className="soft">When two connected sources report the same thing (for example sleep), you can choose which one Biovelu uses. Connect a second source to see this.</p> : contested.map(({ t, srcs }) => (
             <div className="row-item" key={t}>
               <div>{dataTypeInfo[t].label}<small>Used in your dashboard and plans</small></div>
-              <select className="select" value={c.prefs[t] ?? srcs[0]} onChange={(e) => { c.setPref(t, e.target.value); toast(`${dataTypeInfo[t].label} will use ${providerById(e.target.value)?.name}`); }} aria-label={`Preferred source for ${dataTypeInfo[t].label}`}>
-                {srcs.map((s) => <option key={s} value={s}>{providerById(s)?.name}</option>)}
-              </select>
+              <div style={{ width: 180 }}><Dropdown label={`Preferred source for ${dataTypeInfo[t].label}`} value={c.prefs[t] ?? srcs[0]} onChange={(v) => { c.setPref(t, v); toast(`${dataTypeInfo[t].label} will use ${providerById(v)?.name}`); }} options={srcs.map((x) => ({ value: x, label: providerById(x)?.name ?? x }))} /></div>
             </div>
           ))}
         </div>

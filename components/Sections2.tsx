@@ -5,10 +5,10 @@ import { Reveal, EarlyAccess, Arrow } from "./ui";
 
 const tabs = [
   { k: "Connect", big: "40+", label: "sources", q: "I had bloods in three portals and a DEXA in my inbox. Biovelu put it all in one timeline.", who: ["Biovelu member", "Sample feedback"], h: "Bring every result into one place.", p: "Upload PDFs, photos of reports or sync directly. Units are matched, dates are aligned and duplicates are removed.", l: ["Blood panels from any lab", "DEXA, BMI and body composition", "Garmin, Apple Health, Oura, Whoop"] },
-  { k: "Analyse", big: "128", label: "markers", q: "It flagged low ferritin that my 'normal' result had hidden for two years.", who: ["Biovelu member", "Sample feedback"], h: "See what your numbers actually mean.", p: "Markers are scored against optimal ranges for your age, sex and goal, then linked to the habits likely driving them.", l: ["Optimal vs lab reference ranges", "Amino acid and micronutrient balance", "Cross-signal links: sleep, load, bloods"] },
-  { k: "Plan", big: "7d", label: "rolling plan", q: "Meals, training and sleep targets all pointed at the same goal. No more guessing.", who: ["Biovelu member", "Sample feedback"], h: "Get meal and workout plans built for you.", p: "Plans use your markers, preferences, schedule and equipment, then rebalance each week as new data arrives.", l: ["Meal plans with amino acid and micronutrient targets", "Periodised workout plans", "Evidence-graded supplement notes"] },
-  { k: "Coach", big: "24/7", label: "guidance", q: "I asked why my HRV dropped and it connected it to a late-night training block.", who: ["Biovelu member", "Sample feedback"], h: "Ask anything. Get an answer from your data.", p: "A coach that knows your history, cites the research and tells you when to see a clinician.", l: ["Answers grounded in your results", "Clear guidance on when to seek care", "Weekly check-in and retest reminders"] },
-  { k: "Biovelu AI", soon: true, big: "AI", label: "predictive", q: "Predictive trends and what-if modelling are in development.", who: ["In development", "Sign up to be first"], h: "Model the change before you make it.", p: "See how a change in sleep, protein or training load is likely to move your markers, before you commit.", l: ["What-if scenarios", "Trend forecasting", "Retest timing suggestions"] },
+  { k: "Analyse", big: "128", label: "markers", q: "Seeing each result next to my lab's range, with a plain-English explainer, made my appointment so much easier.", who: ["Biovelu member", "Sample feedback"], h: "Understand what each number measures.", p: "Every result is shown against your lab's reference range, with a plain-English guide to what the marker is and what can generally influence it.", l: ["Results next to lab reference ranges", "Amino acid and micronutrient intake tracking", "Questions to take to your healthcare professional"] },
+  { k: "Plan", big: "7d", label: "rolling plan", q: "Meals, training and sleep targets all pointed at the same goal. No more guessing.", who: ["Biovelu member", "Sample feedback"], h: "Get meal and workout plans built for you.", p: "Plans use your goals, preferences, schedule, equipment and wearable data, then update each week as your routine changes.", l: ["Meal plans with amino acid and micronutrient intake targets", "Periodised workout plans", "Sleep and recovery routines"] },
+  { k: "Coach", big: "24/7", label: "AI wellness coach", q: "I asked what HRV actually is, and why mine moves around, and got a clear, no-nonsense answer.", who: ["Biovelu member", "Sample feedback"], h: "Ask anything. Learn as you go.", p: "An AI wellness coach that explains scientific concepts, helps you plan your week and tells you when to speak to a healthcare professional.", l: ["Plain-English explanations", "Clear guidance on when to seek care", "Weekly check-ins and reminders"] },
+  { k: "Clinical Intelligence", soon: true, big: "Rx", label: "in development", q: "Advanced interpretation is a separate module. It will only launch after regulatory assessment.", who: ["In development", "Not available today"], h: "Advanced features, only when they are ready.", p: "Biovelu keeps wellness coaching and clinical features separate. Anything that interprets results for medical purposes will launch only once it meets the relevant regulatory requirements.", l: ["Separate from the wellness product", "Developed with registered health professionals", "Subject to regulatory assessment"] },
 ];
 
 export function Features() {
@@ -48,17 +48,46 @@ export function Features() {
   );
 }
 
+
+const modules = [
+  { k: "01", n: "Health Intelligence", s: "Available", d: "Collect, organise and explain your health data. Upload bloods, DEXA and body tests, sync wearables, and see every result next to your lab's reference range with a plain-English guide to each marker.", l: ["Blood, DEXA and BMI uploads", "Wearable sync", "Biomarker education library", "Appointment prep"], on: true },
+  { k: "02", n: "AI Wellness Coach", s: "Available", d: "Personalised nutrition, training, sleep and lifestyle coaching around your goals, plus an assistant that explains scientific concepts in plain English.", l: ["Meal and shopping plans", "Workout plans", "Sleep and recovery routines", "Amino acid and micronutrient intake tracking"], on: true },
+  { k: "03", n: "Clinical Intelligence", s: "In development", d: "Advanced interpretation of medical results. This is a separate module that will only launch after the relevant regulatory assessment, and is not part of the wellness product today.", l: ["Developed with registered health professionals", "Subject to regulatory assessment", "Not available today"], on: false },
+];
+export function Modules() {
+  return (
+    <section className="mods section-md bg-white" id="modules">
+      <div className="wrap">
+        <Reveal as="h2"><h2 className="h-h2" style={{ maxWidth: "10em" }}>Three modules. One clear line between them.</h2></Reveal>
+        <Reveal delay={80}><p className="sub" style={{ marginTop: 16, maxWidth: "36em", color: "var(--primary-dark)", fontSize: "var(--text-sm)" }}>Biovelu separates everyday wellness from anything clinical, so you always know what you are getting.</p></Reveal>
+        <div className="mod-grid">
+          {modules.map((m, i) => (
+            <Reveal key={m.n} delay={i * 90}>
+              <div className={`mod ${m.on ? "" : "off"}`}>
+                <div className="mod-top"><span className="eyebrow">{m.k}</span><span className={m.on ? "soon" : "badge-soon"}>{m.s}</span></div>
+                <h3>{m.n}</h3>
+                <p>{m.d}</p>
+                <ul>{m.l.map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const steps = [
   { k: "Connect", ico: "↑", h: "From scattered results to one timeline.", items: [["Upload your bloods", "Drop in a PDF from any lab. Every marker is extracted and checked."], ["Sync your wearables", "Apple Health, Garmin, Oura and Whoop flow in automatically."], ["Add scans and tests", "DEXA, BMI, VO2 max, genetics and gut tests live alongside everything else."]] },
-  { k: "Analyse", ico: "◎", h: "Every marker, in context.", items: [["Optimal ranges", "Compare against ranges tied to performance and long-term health."], ["Amino acids and micronutrients", "See limiting amino acids, mineral status and vitamin balance."], ["Priority ranking", "The few changes that matter most are surfaced first."]] },
-  { k: "Plan", ico: "✦", h: "A plan that fits your week.", items: [["Meal plans", "Targets for protein, amino acids, fibre and micronutrients, with real recipes."], ["Workout plans", "Strength, cardio and recovery sessions built around your schedule."], ["Sleep and recovery", "Wind-down, light and timing protocols driven by your own HRV."]] },
+  { k: "Analyse", ico: "◎", h: "Every marker, explained.", items: [["Lab reference ranges", "See every result next to the range on your report."], ["Biomarker library", "Learn what each marker measures and what can influence it."], ["Appointment prep", "A summary of results outside range, with questions to ask your doctor."]] },
+  { k: "Plan", ico: "✦", h: "A plan that fits your week.", items: [["Meal plans", "Targets for protein, amino acids, fibre and micronutrients, with real recipes."], ["Workout plans", "Strength, cardio and recovery sessions built around your schedule."], ["Sleep and recovery", "Wind-down, light and timing routines that follow your own wearable data."]] },
 ];
 const rows = [
-  ["Ferritin", "38 ng/mL", "low", "Low"],
-  ["Vitamin D", "62 nmol/L", "watch", "Watch"],
-  ["ApoB", "62 mg/dL", "ok", "Optimal"],
-  ["HbA1c", "5.1 %", "ok", "Optimal"],
-  ["Leucine", "118 µmol/L", "watch", "Watch"],
+  ["Ferritin", "24 ng/mL", "watch", "Below range"],
+  ["Vitamin D", "62 nmol/L", "ok", "Within range"],
+  ["ApoB", "62 mg/dL", "ok", "Within range"],
+  ["HbA1c", "5.1 %", "ok", "Within range"],
+  ["Leucine", "118 µmol/L", "ok", "Within range"],
 ];
 
 export function Platform() {
@@ -99,8 +128,8 @@ export function Platform() {
                 {["Overview", "Biomarkers", "Nutrition", "Training", "Sleep", "Uploads"].map((x, i) => <span key={x} className={i === 1 ? "on" : ""}>{x}</span>)}
               </div>
               <div className="dash-main">
-                <h5>Biomarkers · Latest panel</h5>
-                <div className="trow th"><span>Marker</span><span>Result</span><span>Position</span><span>Status</span></div>
+                <h5>Biomarkers · Example data</h5>
+                <div className="trow th"><span>Marker</span><span>Result</span><span>Lab range</span><span>Status</span></div>
                 {rows.map(([m, v, c, l], i) => (
                   <div className="trow" key={m}>
                     <b style={{ fontWeight: 600 }}>{m}</b>
@@ -123,14 +152,14 @@ const sources = [
   ["Blood panels", 0], ["DEXA scans", 0], ["BMI & body comp", 0], ["Apple Health", 0], ["Garmin", 0], ["Oura", 0], ["Whoop", 0], ["Fitbit", 0], ["Strava", 0], ["Continuous glucose", 0], ["Hormone panels", 0], ["Genetics", 1], ["Gut microbiome", 1], ["Urinalysis", 0], ["Food diary", 0], ["Lab portals", 1],
 ] as const;
 const sci = [
-  ["Amino acids", "22", "Essential, conditional and derivative amino acids, matched to protein intake and training load.", true],
-  ["Lipids", "apoB", "Beyond LDL: particle count, Lp(a), TG:HDL and the ratios that predict risk.", false],
-  ["Micronutrients", "30+", "Vitamins and minerals scored against functional, not just deficiency, thresholds.", false],
-  ["Hormones", "18", "Thyroid, sex hormones, cortisol and insulin, interpreted for age, sex and cycle.", false],
+  ["Amino acids", "22", "Essential, conditional and derivative amino acids, tracked against your protein intake and training load.", true],
+  ["Lipids", "apoB", "Learn what LDL, ApoB, Lp(a) and triglycerides measure, in plain English.", false],
+  ["Micronutrients", "30+", "Track vitamin and mineral intake against general reference targets.", false],
+  ["Hormones", "18", "Learn what thyroid, sex hormone, cortisol and insulin results measure.", false],
   ["Body composition", "DEXA", "Lean mass, fat mass, visceral fat and bone density tracked over time.", false],
-  ["Recovery", "HRV", "Resting heart rate, HRV and sleep architecture tied to training load.", false],
-  ["Metabolic", "HbA1c", "Fasting glucose, insulin, HOMA-IR and CGM variability in one view.", false],
-  ["Inflammation", "hsCRP", "Markers of systemic stress, with the lifestyle levers most likely to move them.", true],
+  ["Recovery", "HRV", "Resting heart rate, HRV and sleep stages alongside your training load.", false],
+  ["Metabolic", "HbA1c", "Fasting glucose, insulin, HbA1c and CGM data in one view.", false],
+  ["Inflammation", "hsCRP", "Learn what hs-CRP measures and which lifestyle factors are generally associated with it.", true],
 ];
 
 export function Sources() {
@@ -187,9 +216,9 @@ export function Security() {
 }
 
 const quotes = [
-  { hl: true, e: "Sample · Longevity", q: "I finally understand why my bloods look fine but I feel flat. It connected sleep, iron and training load.", n: "Biovelu member", r: "Sample feedback", i: "EM" },
-  { e: "Sample · Endurance", q: "My Garmin data and my bloods were never in the same room. Now every long run is fuelled around both.", n: "Biovelu member", r: "Sample feedback", i: "EM" },
-  { e: "Sample · Strength", q: "Protein targets were fine. Leucine and iron were not. The meal plan fixed it in six weeks.", n: "Biovelu member", r: "Sample feedback", i: "EM" },
+  { hl: true, e: "Sample · Longevity", q: "I finally understand what every line on my blood test actually measures. I walked into my appointment with real questions.", n: "Biovelu member", r: "Sample feedback", i: "EM" },
+  { e: "Sample · Endurance", q: "My Garmin data and my bloods were never in the same room. Now I plan every long run around my recovery data.", n: "Biovelu member", r: "Sample feedback", i: "EM" },
+  { e: "Sample · Strength", q: "The meal plan spread my protein across the day and gave me a shopping list. It made healthy eating effortless.", n: "Biovelu member", r: "Sample feedback", i: "EM" },
 ];
 export function Testimonials() {
   return (
@@ -216,11 +245,12 @@ export function Testimonials() {
 }
 
 const faqs = [
-  ["What is Biovelu?", "Biovelu is a health intelligence platform. You upload or sync your blood tests, DEXA scans, BMI tests and wearable data. Biovelu compiles it, shows where you can improve and builds nutrition, sleep, training and supplement plans around your goal."],
-  ["Is Biovelu a medical service?", "No. Biovelu is an educational and wellness tool and does not diagnose, treat or replace your doctor. When a result looks concerning, Biovelu will tell you to speak to a qualified clinician."],
+  ["What is Biovelu?", "Biovelu is a personal health intelligence and wellness platform. You upload or sync your blood tests, DEXA scans, BMI tests and wearable data. Biovelu organises it, explains what each result measures, and builds nutrition, training and sleep plans around your goals."],
+  ["Is Biovelu a medical service?", "No. Biovelu provides general health and wellness information. It does not diagnose, treat or prevent any condition and is not a substitute for professional medical advice. Where a result is outside the reference range, Biovelu will suggest speaking to your doctor."],
   ["What can I upload?", "Blood panels, hormone panels, DEXA scans, BMI and body composition tests, genetics, gut tests and exports from Apple Health, Garmin, Oura, Whoop, Fitbit and Strava. PDFs and photos of reports are supported."],
-  ["Does it go beyond calories and macros?", "Yes. Biovelu tracks amino acid balance, micronutrients, lipid particles, hormones, inflammation markers and more, then ties each one to specific nutrition, sleep and training changes."],
-  ["How are the plans built?", "Plans combine your biomarkers, body composition, wearable trends, preferences, schedule and equipment with published research. Each recommendation shows its evidence grade and updates when your data does."],
+  ["Does it go beyond calories and macros?", "Yes. Biovelu tracks protein, amino acid and micronutrient intake, and shows blood, hormone, lipid and body-composition results alongside your sleep, training and wearable data, with a plain-English explainer for every marker."],
+  ["Can Biovelu interpret my blood test?", "Biovelu shows each result next to your lab's reference range and explains what the marker measures and what can generally influence it. It does not diagnose conditions or recommend treatment. For what a result means for you, speak to your doctor. Advanced clinical features are a separate module that would only launch after regulatory assessment."],
+  ["How are the plans built?", "Meal, training and sleep plans combine your goals, body composition, wearable trends, preferences, schedule and equipment with general nutrition and exercise guidance. They update as your routine and data change."],
   ["How do you handle my data?", "Your data is encrypted, never sold and only used to run your account. You can export or delete it at any time. We are working towards ISO 27001 and SOC 2 and will publish progress."],
   ["How do I get started?", "Create an account, pick your goal and upload your first blood panel or connect a wearable. Your biomarker map and first plan are built straight away."],
 ];
@@ -246,9 +276,9 @@ export function Faq() {
 }
 
 const posts = [
-  ["g1", "Why ‘normal’ bloods can still leave you feeling flat", "Reference ranges flag disease. Optimal ranges flag opportunity. Here is the difference."],
-  ["g2", "Amino acids explained: what your protein target is missing", "Leucine thresholds, limiting amino acids and why total grams is only half the story."],
-  ["g3", "Wearable data vs bloods: which signal do you trust?", "HRV, resting heart rate and ferritin tell different stories. Here is how to read them together."],
+  ["g1", "How to read a blood test: what each marker is measuring", "A plain-English guide to reference ranges, units and the questions worth asking your doctor."],
+  ["g2", "Amino acids explained: what they do and where they come from", "Essential vs non-essential, protein quality and why the spread across the day matters."],
+  ["g3", "Making sense of wearable data: HRV, resting heart rate and sleep", "What these numbers are, why they move around, and how to use your own trends."],
 ];
 const grads: Record<string, string> = {
   g1: "linear-gradient(150deg,#f0ee6a,#a8ea5e 60%,#7ee0a8)",

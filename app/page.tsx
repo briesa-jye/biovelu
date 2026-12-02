@@ -1,7 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import { Band, Opportunity, Goals, Doors, Story, Stats } from "@/components/Sections1";
-import { Features, Platform, Sources, Security, Testimonials, Faq, Blog } from "@/components/Sections2";
+import { Features, Modules, Platform, Sources, Security, Testimonials, Faq, Blog } from "@/components/Sections2";
 import { Cta, Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -19,6 +19,7 @@ export default function Home() {
         <Story />
         <Stats />
         <Features />
+        <Modules />
         <Platform />
         <Sources />
         <Security />

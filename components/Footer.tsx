@@ -38,7 +38,7 @@ export function Cta() {
 
 export function Footer() {
   const cols = [
-    ["Platform", [["Upload & sync", "/#platform"], ["Biomarker analysis", "/#platform"], ["Meal plans", "/#platform"], ["Workout plans", "/#platform"], ["Biovelu AI (soon)", "/#platform"]]],
+    ["Platform", [["Upload & sync", "/#platform"], ["Biomarker library", "/#platform"], ["Meal plans", "/#platform"], ["Workout plans", "/#platform"], ["Clinical Intelligence (in development)", "/#modules"]]],
     ["Goals", [["Longevity", "/signup"], ["Fat loss", "/signup"], ["Muscle & strength", "/signup"], ["Endurance", "/signup"], ["All goals", "/#goals"]]],
     ["Company", [["About", "/#faq"], ["Pricing", "/pricing"], ["Science", "/#science"], ["Journal", "/#resources"], ["Sign up", "/signup"]]],
     ["Resources", [["FAQ", "/#faq"], ["Data sources", "/#science"], ["Security", "/#faq"], ["Contact", "/signup"]]],
@@ -63,7 +63,7 @@ export function Footer() {
             <span>© 2026 Biovelu. All rights reserved.</span>
             <nav><Link href="/">Privacy</Link><Link href="/">Terms</Link></nav>
           </div>
-          <p className="disclaimer">Biovelu provides educational and wellness information. It is not a medical device and does not diagnose, treat, cure or prevent any condition. It does not replace advice from a qualified health professional. Always speak to your doctor before changing your diet, training, supplements or medication.</p>
+          <p className="disclaimer">Biovelu provides general health and wellness information and is not a substitute for professional medical advice, diagnosis or treatment. It does not diagnose, treat, cure or prevent any condition. Reference ranges shown vary by laboratory and individual circumstances. Always speak to your doctor or another qualified health professional before changing your diet, training, supplements or medication, and about any result outside the reference range.</p>
         </div>
         <div className="footer-mark" aria-hidden><span>biovelu</span></div>
       </footer>

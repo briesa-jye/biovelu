@@ -5,34 +5,34 @@ const scenes = [
   {
     ini: "AK", name: "Amara Khan", sub: "Goal: Longevity · Week 2",
     steps: [
-      ["128 biomarkers read", "Live"],
-      ["Biomarker map built", "64 optimal"],
-      ["Sleep plan matched to HRV", "0:34"],
+      ["128 results organised", "Live"],
+      ["Shown against lab ranges", "3 reports"],
+      ["Sleep plan matched to routine", "0:34"],
       ["Meal plan ready", "7 days"],
     ],
-    msgs: ["Reading your blood panel…", "Mapping markers to optimal ranges…", "Matching sleep to your HRV…", "Building your nutrition plan…"],
+    msgs: ["Reading your blood panel…", "Placing results next to lab ranges…", "Building your sleep routine…", "Building your nutrition plan…"],
     done: "Your plan is ready",
   },
   {
     ini: "MW", name: "Marcus Webb", sub: "Goal: Muscle & strength · Week 6",
     steps: [
       ["DEXA scan imported", "Live"],
-      ["Lean mass up 1.4 kg", "+2.1%"],
-      ["Leucine gap found", "0:41"],
+      ["Lean mass tracked", "+1.4 kg"],
+      ["Protein spread over 4 meals", "0:41"],
       ["Training block updated", "4 days"],
     ],
-    msgs: ["Importing your DEXA scan…", "Comparing against last scan…", "Checking amino acid balance…", "Rebalancing your training block…"],
+    msgs: ["Importing your DEXA scan…", "Comparing with your last scan…", "Planning your protein across the day…", "Updating your training block…"],
     done: "Your plan is updated",
   },
   {
     ini: "PN", name: "Priya Nair", sub: "Goal: Endurance · Week 11",
     steps: [
       ["Garmin sync complete", "Live"],
-      ["Ferritin flagged low", "38 ng/mL"],
+      ["Training load charted", "74 runs"],
       ["Fuelling plan adjusted", "1:18"],
       ["Race week plan ready", "Taper"],
     ],
-    msgs: ["Syncing 14 months of Garmin data…", "Cross-checking iron status…", "Adjusting long-run fuelling…", "Building your race week plan…"],
+    msgs: ["Syncing 14 months of Garmin data…", "Charting your training load…", "Adjusting long-run fuelling…", "Building your race week plan…"],
     done: "Your plan is ready",
   },
 ];

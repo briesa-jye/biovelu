@@ -10,10 +10,10 @@ export default function AuthShell({ children, title, sub, alt }: { children: Rea
         <Link href="/" aria-label="Biovelu home"><Logo /></Link>
         <div className="auth-quote">
           <h2>Every signal. One clear plan.</h2>
-          <p>Bloods, DEXA, Garmin and Apple Health in one place, with nutrition, training and sleep built around your goal.</p>
-          <div className="auth-pills"><span>128 biomarkers</span><span>Amino acids</span><span>Meal plans</span><span>Workout plans</span></div>
+          <p>Bloods, DEXA, Garmin and Apple Health in one place, explained in plain English, with nutrition, training and sleep plans built around your goals.</p>
+          <div className="auth-pills"><span>Biomarker library</span><span>Amino acid tracking</span><span>Meal plans</span><span>Workout plans</span></div>
         </div>
-        <small>Educational wellness information only. Not medical advice.</small>
+        <small>General wellness information only. Not medical advice.</small>
       </aside>
       <main className="auth-main">
         <div className="auth-card">

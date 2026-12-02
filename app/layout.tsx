@@ -9,7 +9,7 @@ const jb = JetBrains_Mono({ variable: "--font-jb", subsets: ["latin"], display: 
 export const metadata: Metadata = {
   title: "Biovelu | The health intelligence platform",
   description:
-    "Upload bloods, DEXA, Garmin, Apple Health and more. Biovelu compiles every signal, shows where to improve, and builds your nutrition, sleep, training and supplement plans around your goal.",
+    "Bring your bloods, DEXA, Garmin and Apple Health into one place. Understand what each result measures, and get nutrition, training and sleep plans built around your goals.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,16 +1,14 @@
 "use client";
 
-export function Ring({ value, max = 100, size = 150, stroke = 12, color = "#b6e600", track = "rgba(255,255,255,.14)" }: { value: number; max?: number; size?: number; stroke?: number; color?: string; track?: string }) {
+export function Ring({ value, max = 100, size = 150, stroke = 12, color = "#b6e600", track = "rgba(255,255,255,.14)", label = "#fff" }: { value: number; max?: number; size?: number; stroke?: number; color?: string; track?: string; label?: string }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   return (
-    <div className="ring" style={{ width: size, height: size }}>
-      <svg width={size} height={size}>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={track} strokeWidth={stroke} />
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - value / max)} style={{ transition: "stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)" }} />
-      </svg>
-      <b>{value}</b>
-    </div>
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`Score ${value} out of ${max}`} style={{ flex: "none" }}>
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={track} strokeWidth={stroke} />
+      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - value / max)} transform={`rotate(-90 ${size / 2} ${size / 2})`} style={{ transition: "stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)" }} />
+      <text x="50%" y="50%" textAnchor="middle" dominantBaseline="central" fill={label} style={{ fontFamily: "var(--font-heading)", fontSize: size * 0.3, fontWeight: 600, letterSpacing: "-0.04em" }}>{value}</text>
+    </svg>
   );
 }
 
@@ -39,6 +37,20 @@ export function LineChart({ data, unit = "", height = 180 }: { data: { d: string
           {(i === 0 || i === data.length - 1) && <text x={x(i)} y={y(p.v) - 12} textAnchor="middle" style={{ fill: "#080808", fontWeight: 600 }}>{p.v}{unit}</text>}
         </g>
       ))}
+    </svg>
+  );
+}
+
+export function Spark({ data, w = 120, h = 36 }: { data: number[]; w?: number; h?: number }) {
+  const min = Math.min(...data);
+  const max = Math.max(...data);
+  const span = max - min || 1;
+  const pts = data.map((v, i) => `${(i * (w - 8)) / (data.length - 1) + 4},${h - 6 - ((v - min) / span) * (h - 12)}`);
+  const last = pts[pts.length - 1].split(",");
+  return (
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden>
+      <polyline points={pts.join(" ")} fill="none" stroke="#080808" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={last[0]} cy={last[1]} r="4" fill="#b6e600" stroke="#080808" strokeWidth="1.6" />
     </svg>
   );
 }

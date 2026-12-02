@@ -4,17 +4,17 @@ import Link from "next/link";
 import { Logo, EarlyAccess, Chev } from "./ui";
 
 const platform = [
-  { h: "Connect", items: [["Upload anything", "Bloods, DEXA, BMI, genetics, gut. PDFs, photos or lab portals."], ["Wearable sync", "Apple Health, Garmin, Oura, Whoop, Fitbit and CGMs."], ["Smart extraction", "Every marker read, unit-matched and dated automatically."]] },
-  { h: "Understand", items: [["Biomarker map", "100+ markers against optimal ranges, not just lab ranges."], ["Amino acids & micronutrients", "Essential amino acids, minerals and vitamins in context."], ["Trends & cross-signals", "See how sleep, load and bloods move together."]] },
-  { h: "Act", items: [["Meal plans", "Built to your markers, preferences and training week."], ["Training plans", "Strength, zone 2, VO2 and recovery, periodised to your goal."], ["Sleep & supplements", "Evidence-graded protocols that update when your data does."]] },
+  { h: "Connect", items: [["Upload anything", "Bloods, DEXA, BMI, genetics, gut. PDFs, photos or lab portals."], ["Wearable sync", "Apple Health, Garmin, Oura, Whoop, Fitbit and CGMs."], ["Smart extraction", "Every value read, unit-matched and dated automatically."]] },
+  { h: "Understand", items: [["Biomarker library", "100+ markers shown against your lab's reference range."], ["Amino acids & micronutrients", "Track intake against general reference targets."], ["Trends over time", "Compare every retest, wearable trend and scan."]] },
+  { h: "Act", items: [["Meal plans", "Built to your goals, preferences and training week."], ["Training plans", "Strength, zone 2, VO2 and recovery, periodised to your goal."], ["Sleep & recovery", "Routines that adapt to your wearable data."]] },
 ];
 const goals = [
-  ["Longevity", "Healthspan, apoB, glucose, VO2 max."],
+  ["Longevity", "Track the habits and signals that matter over time."],
   ["Fat loss", "Body composition, not just body weight."],
-  ["Muscle & strength", "Protein, leucine, load and recovery."],
-  ["Endurance", "Fuelling, iron status, HRV-led training."],
-  ["Hormone health", "Testosterone, thyroid, cortisol, cycle."],
-  ["Sleep & stress", "Architecture, HRV and nervous system."],
+  ["Muscle & strength", "Protein intake, training load and recovery."],
+  ["Endurance", "Fuelling, training load and recovery data."],
+  ["Hormone health", "Learn what hormone results measure."],
+  ["Sleep & stress", "Sleep stages, HRV and daily routines."],
 ];
 
 export default function Header({ light = false }: { light?: boolean }) {

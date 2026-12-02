@@ -5,9 +5,9 @@ import { EarlyAccess } from "@/components/ui";
 export const metadata = { title: "Pricing | Biovelu" };
 
 const plans = [
-  { n: "Starter", tag: "Understand your first results.", a: "$0", per: "free", f: ["1 blood panel upload", "Biomarker view with optimal ranges", "Apple Health or Garmin sync", "Weekly priorities"], cta: "Sign up" },
-  { n: "Pro", pop: true, tag: "The full platform for your goal.", a: "$24", per: "/month", f: ["Unlimited uploads: bloods, DEXA, BMI, genetics", "Amino acid and micronutrient analysis", "Personalised meal and workout plans", "Sleep and recovery protocols", "Retest tracking and trends", "Coach chat grounded in your data"], cta: "Sign up" },
-  { n: "Performance", tag: "For athletes and clinics.", a: "$59", per: "/month", f: ["Everything in Pro", "Multiple profiles", "Coach and clinician sharing", "Priority data extraction", "Biovelu AI forecasting (when released)"], cta: "Sign up" },
+  { n: "Starter", tag: "Understand your first results.", a: "$0", per: "free", f: ["1 blood panel upload", "Results shown against lab ranges", "Apple Health or Garmin sync", "Weekly priorities"], cta: "Sign up" },
+  { n: "Pro", pop: true, tag: "The full platform for your goal.", a: "$24", per: "/month", f: ["Unlimited uploads: bloods, DEXA, BMI, genetics", "Amino acid and micronutrient intake tracking", "Personalised meal and workout plans", "Sleep and recovery routines", "Retest tracking and trends", "AI wellness coach"], cta: "Sign up" },
+  { n: "Performance", tag: "For athletes and clinics.", a: "$59", per: "/month", f: ["Everything in Pro", "Multiple profiles", "Coach and clinician sharing", "Priority data extraction", "Early access to new modules"], cta: "Sign up" },
 ];
 
 export default function Pricing() {

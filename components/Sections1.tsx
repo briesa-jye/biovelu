@@ -4,11 +4,11 @@ import { Reveal, EarlyAccess, Arrow, Chev } from "./ui";
 
 const people = [
   ["Daniel", "Endurance athlete", "Train to your data, not your calendar.", "DM"],
-  ["Sophie", "Busy parent", "Finally, one place that explains your bloods.", "SO"],
-  ["Marcus", "Strength lifter", "Find what is actually holding your lifts back.", "MA"],
-  ["Olivia", "Perimenopause", "Hormones, sleep and energy, finally connected.", "OL"],
-  ["James", "Longevity-minded", "Move apoB, glucose and VO2 max, on purpose.", "JA"],
-  ["Amelia", "Founder", "Fix the sleep and stress that cap your output.", "AM"],
+  ["Sophie", "Busy parent", "Finally, all your results in one place.", "SO"],
+  ["Marcus", "Strength lifter", "Train around your recovery and routine.", "MA"],
+  ["Olivia", "Perimenopause", "Learn what each result measures, then plan your week.", "OL"],
+  ["James", "Longevity-minded", "Track every signal and build habits that last.", "JA"],
+  ["Amelia", "Founder", "Build sleep and stress habits around a busy schedule.", "AM"],
 ];
 
 export function Band() {
@@ -59,7 +59,7 @@ export function Opportunity() {
     <section className="pshow on-dark section-md" id="how">
       <div className="wrap">
         <Reveal as="h2"><h2 className="h-h2">Your data is already there.</h2></Reveal>
-        <Reveal delay={80}><p className="sub">Most of it is sitting in PDFs, portals and apps that never talk to each other. Biovelu brings it together and tells you what it means.</p></Reveal>
+        <Reveal delay={80}><p className="sub">Most of it is sitting in PDFs, portals and apps that never talk to each other. Biovelu brings it together and explains what each result measures.</p></Reveal>
         <div className="pcards">
           <Reveal className="pcard">
             <div className="pcard-vis"><Typer /></div>
@@ -72,23 +72,23 @@ export function Opportunity() {
                 <div className="row"><span>Apolipoprotein B</span><span className="live">Live</span></div>
                 <div className="big">62 <small style={{ fontSize: ".9rem" }}>mg/dL</small></div>
                 <div className="range"><i /></div>
-                <small style={{ display: "block", marginTop: 12 }}>Optimal for longevity · Illustrative</small>
-                <div className="toast"><b>Leucine intake</b>Below target</div>
+                <small style={{ display: "block", marginTop: 12 }}>Within example lab range · Illustrative</small>
+                <div className="toast"><b>Protein intake</b>On target</div>
               </div>
             </div>
-            <h3>See where you stand against optimal, not just normal</h3>
-            <p>Lab ranges flag disease. Biovelu shows where you sit against ranges tied to performance and long-term health.</p>
+            <h3>See every result next to your lab&rsquo;s range</h3>
+            <p>Biovelu shows each result against the reference range on your report, then explains what the marker measures in plain English.</p>
           </Reveal>
           <Reveal delay={200} className="pcard">
             <div className="pcard-vis">
               <div className="ui-card bio-card">
-                <div className="row"><span>Where to focus</span><span className="eyebrow" style={{ fontSize: ".62rem" }}>This week</span></div>
+                <div className="row"><span>This week</span><span className="eyebrow" style={{ fontSize: ".62rem" }}>This week</span></div>
                 <div className="dotgrid">{dots.map((c, k) => <b key={k} className={c} />)}</div>
-                <small style={{ display: "block", marginTop: 12 }}>Sleep · Iron · Zone 2 · Protein timing</small>
+                <small style={{ display: "block", marginTop: 12 }}>Sleep · Zone 2 · Protein spread · Walks</small>
               </div>
             </div>
-            <h3>Know exactly what to change first</h3>
-            <p>Hundreds of signals, ranked into the few changes that will move your goal the most.</p>
+            <h3>Turn your goals into a weekly plan</h3>
+            <p>Meals, training and sleep habits built around your goal, and updated as your routine changes.</p>
           </Reveal>
         </div>
       </div>
@@ -162,9 +162,9 @@ export function Goals() {
 }
 
 const doors = [
-  { c: "d1", h: "I want to understand my health.", b: "Get the full picture.", p: "Upload your bloods and scans. Biovelu shows every marker against optimal ranges and explains what it means in plain English.", ui: ["Markers read", "128 / 128"] },
-  { c: "d2", h: "I want to perform better.", b: "Train, fuel and recover on purpose.", p: "Connect Garmin, Apple Health or Whoop. Get training, nutrition and sleep guidance that adapts as your data changes.", ui: ["Recovery", "82%"] },
-  { c: "d3", h: "I want to keep improving.", b: "Retest and see what moved.", p: "Track every retest against the last. See which changes worked and which need a new approach.", ui: ["ApoB", "−18%"] },
+  { c: "d1", h: "I want to understand my health.", b: "Get the full picture.", p: "Upload your bloods and scans. Biovelu shows every result against your lab\'s range and explains what each marker measures.", ui: ["Markers read", "128 / 128"] },
+  { c: "d2", h: "I want to perform better.", b: "Train, fuel and recover on purpose.", p: "Connect Garmin, Apple Health or Whoop. Get training, nutrition and sleep plans that adapt as your routine changes.", ui: ["Recovery", "82%"] },
+  { c: "d3", h: "I want to keep improving.", b: "Retest and see what moved.", p: "Compare every retest with the last, and keep a record to take to your healthcare professional.", ui: ["ApoB", "−18%"] },
 ];
 
 export function Doors() {
@@ -202,7 +202,7 @@ export function Story() {
       <div className="wrap story-grid">
         <Reveal as="h2"><h2 className="h-h2" style={{ maxWidth: "9em" }}>200+ signals. One clear picture.</h2></Reveal>
         <Reveal delay={100} className="copy">
-          <p>Built with clinicians, dietitians and exercise physiologists who got tired of explaining the same results one patient at a time.</p>
+          <p>Built for people who want to understand their data, and to arrive at appointments better prepared.</p>
           <p><strong>Different bodies. Different goals. Same problem.</strong></p>
           <p>Your data is scattered. Biovelu makes sense of it.</p>
           <div style={{ marginTop: 8 }}><EarlyAccess variant="dark" /></div>
@@ -213,13 +213,13 @@ export function Story() {
 }
 
 export function Stats() {
-  const s = [["128+", "Biomarkers analysed per panel"], ["22", "Amino acids and derivatives tracked"], ["30+", "Wearable and lab sources"], ["1", "Plan that updates with every result"]];
+  const s = [["128+", "Results organised per panel"], ["22", "Amino acids and derivatives tracked"], ["30+", "Wearable and lab sources"], ["1", "Plan that adapts to your routine"]];
   return (
     <section className="mkt on-dark section-md bg-primary">
       <div className="wrap">
         <div className="mkt-head">
-          <Reveal as="h2"><h2 className="h-h2" style={{ maxWidth: "9em" }}>The science is deep. The answer is simple.</h2></Reveal>
-          <Reveal delay={100}><p>Most people only see a handful of numbers from a blood test. Biovelu reads all of them, in context.<b>That depth is what makes the advice specific to you.</b></p></Reveal>
+          <Reveal as="h2"><h2 className="h-h2" style={{ maxWidth: "9em" }}>The depth is in the detail. The view is simple.</h2></Reveal>
+          <Reveal delay={100}><p>Most people only see a handful of numbers from a blood test. Biovelu organises all of them, explains what each one measures and keeps every result on one timeline.<b>You stay informed. Your doctor stays in charge of what it means.</b></p></Reveal>
         </div>
         <div className="stats">
           {s.map(([n, l], i) => (

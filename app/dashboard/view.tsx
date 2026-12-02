@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useUser } from "@/lib/auth";
 import { apobTrend, bodyComp, counts, priorities, macroTargets } from "@/lib/data";
@@ -9,8 +10,11 @@ export default function Overview() {
   const c = counts();
   const total = c.optimal + c.watch + c.out;
   const score = Math.round(((c.optimal + c.watch * 0.55) / total) * 100);
-  const hour = new Date().getHours();
-  const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  const [greet, setGreet] = useState("Welcome back");
+  useEffect(() => {
+    const hour = new Date().getHours();
+    setGreet(hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening");
+  }, []);
   const first = user?.name.split(" ")[0] ?? "";
 
   return (

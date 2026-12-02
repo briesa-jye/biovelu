@@ -1,11 +1,15 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { sessions } from "@/lib/data";
 
-const todayIdx = (new Date().getDay() + 6) % 7;
-
 export default function Training() {
-  const [day, setDay] = useState(todayIdx);
+  const [todayIdx, setTodayIdx] = useState(-1);
+  const [day, setDay] = useState(0);
+  useEffect(() => {
+    const t = (new Date().getDay() + 6) % 7;
+    setTodayIdx(t);
+    setDay(t);
+  }, []);
   const [done, setDone] = useState<Record<string, boolean>>({});
   const s = sessions[day];
   const total = sessions.reduce((a, x) => a + x.mins, 0);

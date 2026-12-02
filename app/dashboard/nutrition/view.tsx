@@ -1,11 +1,15 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { aminoTargets, macroTargets, mealPlan, microTargets } from "@/lib/data";
 
-const todayIdx = (new Date().getDay() + 6) % 7;
-
 export default function Nutrition() {
-  const [day, setDay] = useState(todayIdx);
+  const [todayIdx, setTodayIdx] = useState(-1);
+  const [day, setDay] = useState(0);
+  useEffect(() => {
+    const t = (new Date().getDay() + 6) % 7;
+    setTodayIdx(t);
+    setDay(t);
+  }, []);
   const d = mealPlan[day];
   const kcal = d.meals.reduce((a, m) => a + m.kcal, 0);
   const protein = d.meals.reduce((a, m) => a + m.p, 0);

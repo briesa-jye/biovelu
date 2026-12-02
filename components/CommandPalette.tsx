@@ -4,9 +4,9 @@ import { useRouter } from "next/navigation";
 import { markers } from "@/lib/data";
 
 const pages: [string, string, string][] = [
-  ["Overview", "/dashboard", "Page"], ["Biomarkers", "/dashboard/biomarkers", "Page"], ["Uploads & sources", "/dashboard/uploads", "Page"],
+  ["Overview", "/dashboard", "Page"], ["Biomarkers", "/dashboard/biomarkers", "Page"], ["Uploads", "/dashboard/uploads", "Page"], ["Connections: wearables & apps", "/dashboard/integrations", "Page"],
   ["Nutrition & meal plan", "/dashboard/nutrition", "Page"], ["Training plan", "/dashboard/training", "Page"], ["Sleep & recovery", "/dashboard/sleep", "Page"],
-  ["Coach", "/dashboard/coach", "Page"], ["Settings", "/dashboard/settings", "Page"], ["Upload a blood test", "/dashboard/uploads", "Action"],
+  ["Coach", "/dashboard/coach", "Page"], ["Settings", "/dashboard/settings", "Page"], ["Upload a blood test", "/dashboard/uploads", "Action"], ["Connect Whoop, Garmin, Fitbit, Oura or Strava", "/dashboard/integrations", "Action"],
   ["Privacy & my data", "/dashboard/settings#privacy", "Action"],
 ];
 

@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
-import { sources as seedSources, startingUploads } from "@/lib/data";
+import Link from "next/link";
+import { startingUploads } from "@/lib/data";
 import { useToast } from "@/components/toast";
 
 type Up = { id: string; name: string; type: string; date: string; size: string; status: "reading" | "done"; found: string };
@@ -19,7 +20,6 @@ const fmt = (b: number) => (b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.max
 export default function Uploads() {
   const toast = useToast();
   const [files, setFiles] = useState<Up[]>(startingUploads.map((u) => ({ ...u, status: "done" as const })));
-  const [srcs, setSrcs] = useState(seedSources);
   const [over, setOver] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
@@ -39,7 +39,7 @@ export default function Uploads() {
   return (
     <>
       <div className="p-head">
-        <div><h1>Uploads &amp; sources</h1><p>Drop in bloods, DEXA, BMI tests, genetics or wearable exports. Biovelu reads every value, matches the units and shows your results against your lab&rsquo;s reference range.</p></div>
+        <div><h1>Uploads</h1><p>Drop in bloods, DEXA, BMI tests, genetics or wearable exports. Biovelu reads every value, matches the units and shows your results against your lab&rsquo;s reference range.</p></div>
       </div>
       <div className="p-grid g-main">
         <div className="p-grid" style={{ alignContent: "start" }}>
@@ -72,14 +72,9 @@ export default function Uploads() {
           </div>
         </div>
         <div className="card" style={{ alignSelf: "start" }}>
-          <div className="card-head"><h3>Connected sources</h3></div>
-          {srcs.map((s) => (
-            <div className="src-row" key={s.id}>
-              <div><b>{s.name}</b><small>{s.connected ? s.detail : `Connect to sync ${s.detail.toLowerCase()}`}</small></div>
-              <button className={`switch ${s.connected ? "on" : ""}`} role="switch" aria-checked={s.connected} aria-label={`${s.name} connection`} onClick={() => { setSrcs((p) => p.map((x) => (x.id === s.id ? { ...x, connected: !x.connected } : x))); toast(`${s.name} ${s.connected ? "disconnected" : "connected"}`); }} />
-            </div>
-          ))}
-          <p className="disc" style={{ marginTop: 14 }}>Demo only: connections are simulated and no files leave your browser.</p>
+          <div className="card-head"><h3>Wearables and apps</h3></div>
+          <p className="soft">Get sleep, recovery and training data automatically from Whoop, Garmin, Fitbit, Oura, Strava, Apple Health and more.</p>
+          <div style={{ marginTop: 16 }}><Link href="/dashboard/integrations" className="btn btn-dark">Manage connections</Link></div>
         </div>
       </div>
     </>

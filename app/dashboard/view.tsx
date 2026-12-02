@@ -6,10 +6,11 @@ import { useLocal } from "@/lib/store";
 import { bodyComp, dataTypes, macroTargets, markers, sleepNights, status, statusLabel, wellnessFocus } from "@/lib/data";
 import { LineChart, Ring } from "@/components/charts";
 import { useToast } from "@/components/toast";
+import SourceBanner from "@/components/SourceBanner";
 
 const steps = [
   { id: "bloods", t: "Upload your bloods", d: "Add a blood panel to see results next to your lab's range.", href: "/dashboard/uploads" },
-  { id: "wearable", t: "Connect a wearable", d: "Sync Apple Health or Garmin for sleep and training.", href: "/dashboard/uploads" },
+  { id: "wearable", t: "Connect a wearable", d: "Sync Whoop, Garmin, Fitbit, Oura or Apple Health.", href: "/dashboard/integrations" },
   { id: "plan", t: "Review your meal plan", d: "Check this week's meals and targets.", href: "/dashboard/nutrition" },
   { id: "coach", t: "Ask the wellness coach", d: "Try asking what a marker measures.", href: "/dashboard/coach" },
 ];
@@ -43,6 +44,8 @@ export default function Overview() {
           <p>Your goal is <b>{(user?.goal ?? "longevity").toLowerCase()}</b>. Here is your health profile, this week&rsquo;s plan and the habits to focus on.</p>
         </div>
       </div>
+
+      <SourceBanner />
 
       {!hide && pct < 100 && (
         <div className="card onboard">

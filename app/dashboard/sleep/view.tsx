@@ -1,6 +1,7 @@
 "use client";
 import { sleepNights, sleepProtocol } from "@/lib/data";
 import { Bars, LineChart, Ring } from "@/components/charts";
+import SourceBanner from "@/components/SourceBanner";
 
 export default function Sleep() {
   const avg = +(sleepNights.reduce((a, n) => a + n.h, 0) / sleepNights.length).toFixed(1);
@@ -13,6 +14,7 @@ export default function Sleep() {
       <div className="p-head">
         <div><h1>Sleep &amp; recovery</h1><p>Your last 7 nights, tied to HRV and training load, with a protocol that adapts as your data changes.</p></div>
       </div>
+      <SourceBanner need="sleep" label="Sleep data from" />
       <div className="p-grid g-main">
         <div className="card dark">
           <div className="ring-wrap">

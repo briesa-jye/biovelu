@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { sessions } from "@/lib/data";
 import { useLocal } from "@/lib/store";
 import { useToast } from "@/components/toast";
+import SourceBanner from "@/components/SourceBanner";
 
 function RestTimer() {
   const [left, setLeft] = useState(0);
@@ -48,6 +49,7 @@ export default function Training() {
         <div><h1>Training</h1><p>A weekly plan periodised to your goal and recovery data. Tick off exercises as you go and finish the session to log it.</p></div>
         {s.type === "strength" && <RestTimer />}
       </div>
+      <SourceBanner need="workouts" label="Training data from" />
       <div className="p-grid g3">
         <div className="card dark"><span className="eyebrow">This week</span><div className="stat-big">{Math.floor(total / 60)}h {total % 60}m</div><div className="delta">Planned training time</div>
           <div className="week-dots" aria-label={`${doneCount} of 6 sessions done`}>{sessions.filter((x) => x.type !== "rest").map((x) => <i key={x.day} className={finished[sessions.indexOf(x)] ? "on" : ""} title={x.day} />)}</div>

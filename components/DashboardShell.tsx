@@ -12,6 +12,7 @@ const nav: [string, string, string][] = [
   ["Overview", "/dashboard", "M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"],
   ["Biomarkers", "/dashboard/biomarkers", "M3 12h4l2-6 4 12 2-6h6"],
   ["Uploads", "/dashboard/uploads", "M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"],
+  ["Connections", "/dashboard/integrations", "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"],
   ["Nutrition", "/dashboard/nutrition", "M6 3v7a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-3 5-3 8h3v10"],
   ["Training", "/dashboard/training", "M4 12h3M17 12h3M7 8v8M17 8v8M7 12h10"],
   ["Sleep", "/dashboard/sleep", "M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"],

@@ -455,3 +455,20 @@ img, svg { display: block; max-width: 100%; }
 .form-page .chips .chip-btn { color: var(--primary); border-color: #d6d6d6; }
 .form-page .chips .chip-btn:hover { border-color: var(--primary); }
 .form-page .chips .chip-btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* Hero live demo */
+.hero-cards { transition: opacity .45s ease, transform .45s ease; }
+.hero-cards.out { opacity: 0; transform: translateY(-50%) translateY(10px); }
+.hc-1 { animation: none; opacity: 1; }
+.hc-1 .who { padding-bottom: 12px; }
+.hc-list { min-height: 168px; padding-top: 4px; display: flex; flex-direction: column; }
+.hc-step { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--primary-ultra-light); font-weight: 600; font-size: .8rem; animation: stepIn .55s cubic-bezier(.2,.8,.2,1) both; }
+.hc-step:first-child { border-top: 0; }
+.hc-label { display: inline-flex; align-items: center; gap: 8px; }
+.hc-detail { font-family: var(--font-mono); font-weight: 400; font-size: .7rem; color: var(--primary-semi-dark); animation: swap .4s both; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.hc-2 { animation: none; opacity: 1; transition: background .3s; }
+.hc-msg { animation: swap .45s both; }
+.dots3.tick { background: var(--primary); }
+.hc-2.ok { background: var(--accent); }
+@media (max-width: 900px) { .hero-cards.out { transform: translateY(10px); } }

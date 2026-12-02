@@ -48,9 +48,9 @@ export const Chev = ({ down }: { down?: boolean }) => (
   </svg>
 );
 
-export function EarlyAccess({ size = "md", variant = "lime", children = "Join early access" }: { size?: "sm" | "md" | "lg"; variant?: "lime" | "dark"; children?: ReactNode }) {
+export function EarlyAccess({ size = "md", variant = "lime", children = "Sign up" }: { size?: "sm" | "md" | "lg"; variant?: "lime" | "dark"; children?: ReactNode }) {
   return (
-    <Link href="/waitlist" className={`btn btn-${variant} ${size === "lg" ? "btn-lg" : size === "sm" ? "btn-sm" : ""}`}>
+    <Link href="/signup" className={`btn btn-${variant} ${size === "lg" ? "btn-lg" : size === "sm" ? "btn-sm" : ""}`}>
       {children}
     </Link>
   );

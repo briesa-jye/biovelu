@@ -53,6 +53,7 @@ export default function Header({ light = false }: { light?: boolean }) {
             </nav>
           </div>
           <div className="hdr-cta">
+            <Link href="/signin" className="btn btn-sm hdr-signin">Sign in</Link>
             <EarlyAccess size="md" />
           </div>
           <button className="hdr-burger" aria-label="Menu" onClick={() => setMenu(!menu)}>
@@ -76,7 +77,7 @@ export default function Header({ light = false }: { light?: boolean }) {
         </div>
         <div className={`mega mega-goals ${open === "goals" ? "open" : ""}`}>
           {goals.map(([t, d]) => (
-            <Link key={t} href="/waitlist" onClick={() => setOpen(null)}>
+            <Link key={t} href="/signup" onClick={() => setOpen(null)}>
               <b>{t}</b>
               <span>{d}</span>
             </Link>
@@ -87,7 +88,7 @@ export default function Header({ light = false }: { light?: boolean }) {
         {[["Platform", "/#platform"], ["Goals", "/#goals"], ["Pricing", "/pricing"], ["Science", "/#science"], ["FAQ", "/#faq"]].map(([t, h]) => (
           <Link key={t} href={h} onClick={() => setMenu(false)}>{t}</Link>
         ))}
-        <div style={{ marginTop: 20 }}><EarlyAccess size="lg" /></div>
+        <div style={{ marginTop: 20, display: "flex", gap: 10 }}><Link href="/signin" className="btn btn-lg btn-ghost-light" onClick={() => setMenu(false)}>Sign in</Link><EarlyAccess size="lg" /></div>
       </div>
     </>
   );

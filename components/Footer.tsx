@@ -7,37 +7,29 @@ export const goalOptions = ["Longevity", "Fat loss", "Muscle & strength", "Endur
 
 export function Cta() {
   const [sel, setSel] = useState<string[]>([]);
-  const [email, setEmail] = useState("");
-  const [done, setDone] = useState(false);
   const toggle = (g: string) => setSel((s) => (s.includes(g) ? s.filter((x) => x !== g) : [...s, g]));
   return (
     <section className="cta on-dark section-lg bg-primary">
       <div className="wrap">
         <div>
           <Reveal as="h2"><h2>Pick a goal. We handle the rest.</h2></Reveal>
-          <Reveal delay={80}><p className="sub">Join the early-access queue, choose what you want to improve and we will tell you the moment Biovelu opens for you.</p></Reveal>
+          <Reveal delay={80}><p className="sub">Create your account, upload your first results and get a plan built around what you want to improve.</p></Reveal>
         </div>
         <Reveal delay={120}>
-          <form className="cta-form" onSubmit={(e) => { e.preventDefault(); if (email.includes("@")) setDone(true); }}>
+          <div className="cta-form">
             <h4>Choose your goals.</h4>
-            <p className="hint">Be first to know as access becomes available.</p>
+            <p className="hint">You can change these any time.</p>
             <div className="chips">
               {goalOptions.map((g) => (
                 <button type="button" key={g} className={`chip-btn ${sel.includes(g) ? "on" : ""}`} onClick={() => toggle(g)}>{g}</button>
               ))}
             </div>
-            {done ? (
-              <p className="cta-ok">You&rsquo;re on the list. We&rsquo;ll be in touch.</p>
-            ) : (
-              <>
-                <div className="email-row">
-                  <input type="email" required placeholder="Your email" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Email" />
-                  <button className="btn btn-lime" type="submit">Join early access</button>
-                </div>
-                <p className="fine">No credit card to join.</p>
-              </>
-            )}
-          </form>
+            <div style={{ marginTop: 22, display: "flex", gap: 10, flexWrap: "wrap" }}>
+              <Link className="btn btn-lime btn-lg" href={`/signup${sel.length ? `?goal=${encodeURIComponent(sel[0])}` : ""}`}>Sign up</Link>
+              <Link className="btn btn-ghost-light btn-lg" href="/signin">Sign in</Link>
+            </div>
+            <p className="fine">No credit card needed.</p>
+          </div>
         </Reveal>
       </div>
     </section>
@@ -47,9 +39,9 @@ export function Cta() {
 export function Footer() {
   const cols = [
     ["Platform", [["Upload & sync", "/#platform"], ["Biomarker analysis", "/#platform"], ["Meal plans", "/#platform"], ["Workout plans", "/#platform"], ["Biovelu AI (soon)", "/#platform"]]],
-    ["Goals", [["Longevity", "/waitlist"], ["Fat loss", "/waitlist"], ["Muscle & strength", "/waitlist"], ["Endurance", "/waitlist"], ["All goals", "/#goals"]]],
-    ["Company", [["About", "/#faq"], ["Pricing", "/pricing"], ["Science", "/#science"], ["Journal", "/#resources"], ["Early access", "/waitlist"]]],
-    ["Resources", [["FAQ", "/#faq"], ["Data sources", "/#science"], ["Security", "/#faq"], ["Contact", "/waitlist"]]],
+    ["Goals", [["Longevity", "/signup"], ["Fat loss", "/signup"], ["Muscle & strength", "/signup"], ["Endurance", "/signup"], ["All goals", "/#goals"]]],
+    ["Company", [["About", "/#faq"], ["Pricing", "/pricing"], ["Science", "/#science"], ["Journal", "/#resources"], ["Sign up", "/signup"]]],
+    ["Resources", [["FAQ", "/#faq"], ["Data sources", "/#science"], ["Security", "/#faq"], ["Contact", "/signup"]]],
   ] as const;
   return (
     <>

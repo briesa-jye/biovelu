@@ -4,11 +4,11 @@ import Link from "next/link";
 import { Reveal, EarlyAccess, Arrow } from "./ui";
 
 const tabs = [
-  { k: "Connect", big: "40+", label: "sources", q: "I had bloods in three portals and a DEXA in my inbox. Biovelu put it all in one timeline.", who: ["Early-access member", "Sample feedback"], h: "Bring every result into one place.", p: "Upload PDFs, photos of reports or sync directly. Units are matched, dates are aligned and duplicates are removed.", l: ["Blood panels from any lab", "DEXA, BMI and body composition", "Garmin, Apple Health, Oura, Whoop"] },
-  { k: "Analyse", big: "128", label: "markers", q: "It flagged low ferritin that my 'normal' result had hidden for two years.", who: ["Early-access member", "Sample feedback"], h: "See what your numbers actually mean.", p: "Markers are scored against optimal ranges for your age, sex and goal, then linked to the habits likely driving them.", l: ["Optimal vs lab reference ranges", "Amino acid and micronutrient balance", "Cross-signal links: sleep, load, bloods"] },
-  { k: "Plan", big: "7d", label: "rolling plan", q: "Meals, training and sleep targets all pointed at the same goal. No more guessing.", who: ["Early-access member", "Sample feedback"], h: "Get meal and workout plans built for you.", p: "Plans use your markers, preferences, schedule and equipment, then rebalance each week as new data arrives.", l: ["Meal plans with amino acid and micronutrient targets", "Periodised workout plans", "Evidence-graded supplement notes"] },
-  { k: "Coach", big: "24/7", label: "guidance", q: "I asked why my HRV dropped and it connected it to a late-night training block.", who: ["Early-access member", "Sample feedback"], h: "Ask anything. Get an answer from your data.", p: "A coach that knows your history, cites the research and tells you when to see a clinician.", l: ["Answers grounded in your results", "Clear guidance on when to seek care", "Weekly check-in and retest reminders"] },
-  { k: "Biovelu AI", soon: true, big: "AI", label: "predictive", q: "Predictive trends and what-if modelling are in development.", who: ["In development", "Join early access to be first"], h: "Model the change before you make it.", p: "See how a change in sleep, protein or training load is likely to move your markers, before you commit.", l: ["What-if scenarios", "Trend forecasting", "Retest timing suggestions"] },
+  { k: "Connect", big: "40+", label: "sources", q: "I had bloods in three portals and a DEXA in my inbox. Biovelu put it all in one timeline.", who: ["Biovelu member", "Sample feedback"], h: "Bring every result into one place.", p: "Upload PDFs, photos of reports or sync directly. Units are matched, dates are aligned and duplicates are removed.", l: ["Blood panels from any lab", "DEXA, BMI and body composition", "Garmin, Apple Health, Oura, Whoop"] },
+  { k: "Analyse", big: "128", label: "markers", q: "It flagged low ferritin that my 'normal' result had hidden for two years.", who: ["Biovelu member", "Sample feedback"], h: "See what your numbers actually mean.", p: "Markers are scored against optimal ranges for your age, sex and goal, then linked to the habits likely driving them.", l: ["Optimal vs lab reference ranges", "Amino acid and micronutrient balance", "Cross-signal links: sleep, load, bloods"] },
+  { k: "Plan", big: "7d", label: "rolling plan", q: "Meals, training and sleep targets all pointed at the same goal. No more guessing.", who: ["Biovelu member", "Sample feedback"], h: "Get meal and workout plans built for you.", p: "Plans use your markers, preferences, schedule and equipment, then rebalance each week as new data arrives.", l: ["Meal plans with amino acid and micronutrient targets", "Periodised workout plans", "Evidence-graded supplement notes"] },
+  { k: "Coach", big: "24/7", label: "guidance", q: "I asked why my HRV dropped and it connected it to a late-night training block.", who: ["Biovelu member", "Sample feedback"], h: "Ask anything. Get an answer from your data.", p: "A coach that knows your history, cites the research and tells you when to see a clinician.", l: ["Answers grounded in your results", "Clear guidance on when to seek care", "Weekly check-in and retest reminders"] },
+  { k: "Biovelu AI", soon: true, big: "AI", label: "predictive", q: "Predictive trends and what-if modelling are in development.", who: ["In development", "Sign up to be first"], h: "Model the change before you make it.", p: "See how a change in sleep, protein or training load is likely to move your markers, before you commit.", l: ["What-if scenarios", "Trend forecasting", "Retest timing suggestions"] },
 ];
 
 export function Features() {
@@ -187,15 +187,15 @@ export function Security() {
 }
 
 const quotes = [
-  { hl: true, e: "Sample · Longevity", q: "I finally understand why my bloods look fine but I feel flat. It connected sleep, iron and training load.", n: "Early-access member", r: "Sample feedback", i: "EM" },
-  { e: "Sample · Endurance", q: "My Garmin data and my bloods were never in the same room. Now every long run is fuelled around both.", n: "Early-access member", r: "Sample feedback", i: "EM" },
-  { e: "Sample · Strength", q: "Protein targets were fine. Leucine and iron were not. The meal plan fixed it in six weeks.", n: "Early-access member", r: "Sample feedback", i: "EM" },
+  { hl: true, e: "Sample · Longevity", q: "I finally understand why my bloods look fine but I feel flat. It connected sleep, iron and training load.", n: "Biovelu member", r: "Sample feedback", i: "EM" },
+  { e: "Sample · Endurance", q: "My Garmin data and my bloods were never in the same room. Now every long run is fuelled around both.", n: "Biovelu member", r: "Sample feedback", i: "EM" },
+  { e: "Sample · Strength", q: "Protein targets were fine. Leucine and iron were not. The meal plan fixed it in six weeks.", n: "Biovelu member", r: "Sample feedback", i: "EM" },
 ];
 export function Testimonials() {
   return (
     <section className="tst-section section-md bg-white">
       <div className="wrap tst-head">
-        <Reveal as="h2"><h2 className="h-h2" style={{ maxWidth: "10em" }}>What early members are saying.</h2></Reveal>
+        <Reveal as="h2"><h2 className="h-h2" style={{ maxWidth: "10em" }}>What members are saying.</h2></Reveal>
       </div>
       <div className="tst-track">
         {quotes.map((x) => (
@@ -206,7 +206,7 @@ export function Testimonials() {
             </div>
             <div>
               <div className="foot"><span className="avatar">{x.i}</span><div><b>{x.n}</b>{x.r}</div></div>
-              <small className="note">Placeholder copy for the early-access preview. Replace with real member quotes before launch.</small>
+              <small className="note">Placeholder copy for the preview. Replace with real member quotes before launch.</small>
             </div>
           </div>
         ))}
@@ -222,7 +222,7 @@ const faqs = [
   ["Does it go beyond calories and macros?", "Yes. Biovelu tracks amino acid balance, micronutrients, lipid particles, hormones, inflammation markers and more, then ties each one to specific nutrition, sleep and training changes."],
   ["How are the plans built?", "Plans combine your biomarkers, body composition, wearable trends, preferences, schedule and equipment with published research. Each recommendation shows its evidence grade and updates when your data does."],
   ["How do you handle my data?", "Your data is encrypted, never sold and only used to run your account. You can export or delete it at any time. We are working towards ISO 27001 and SOC 2 and will publish progress."],
-  ["When can I get access?", "Biovelu is opening in waves. Join early access, choose your goal and we will let you know the moment your spot opens."],
+  ["How do I get started?", "Create an account, pick your goal and upload your first blood panel or connect a wearable. Your biomarker map and first plan are built straight away."],
 ];
 export function Faq() {
   const [o, setO] = useState<number | null>(0);
@@ -261,12 +261,12 @@ export function Blog() {
       <div className="wrap">
         <div className="blog-head">
           <Reveal as="h2"><h2 className="h-h2" style={{ maxWidth: "8em" }}>From the Biovelu journal</h2></Reveal>
-          <Link href="/waitlist" className="btn btn-ghost-dark">View all</Link>
+          <Link href="/signup" className="btn btn-ghost-dark">View all</Link>
         </div>
         <div className="blog-grid">
           {posts.map(([g, h, p], i) => (
             <Reveal key={g} delay={i * 90}>
-              <Link href="/waitlist" className="post">
+              <Link href="/signup" className="post">
                 <div className="thumb" style={{ background: grads[g] }} />
                 <h3>{h}</h3>
                 <p>{p}</p>

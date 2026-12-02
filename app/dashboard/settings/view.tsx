@@ -6,8 +6,9 @@ import { saveUser, signOut, useUser } from "@/lib/auth";
 import { useLocal } from "@/lib/store";
 import { useToast } from "@/components/toast";
 import { markers } from "@/lib/data";
+import GoalsForm from "@/components/GoalsForm";
 
-const tabs = ["Profile", "Notifications", "Privacy & data"] as const;
+const tabs = ["Profile", "Goals & body", "Notifications", "Privacy & data"] as const;
 type Tab = (typeof tabs)[number];
 
 function Switch({ on, set, label }: { on: boolean; set: (v: boolean) => void; label: string }) {
@@ -28,7 +29,8 @@ export default function Settings() {
   const [confirm, setConfirm] = useState(false);
 
   useEffect(() => { if (user) { setName(user.name); setEmail(user.email); setGoal(user.goal); } }, [user]);
-  useEffect(() => { if (window.location.hash === "#privacy") setTab("Privacy & data"); }, []);
+  useEffect(() => { if (window.location.hash === "#privacy") setTab("Privacy & data");
+    if (window.location.hash === "#goals") setTab("Goals & body"); }, []);
 
   function exportData() {
     const data = { exportedAt: new Date().toISOString(), profile: user, biomarkers: markers.map(({ name, cat, value, unit, lo, hi }) => ({ name, cat, value, unit, labRange: [lo, hi] })) };
@@ -82,6 +84,8 @@ export default function Settings() {
           </div>
         </div>
       )}
+
+      {tab === "Goals & body" && <GoalsForm />}
 
       {tab === "Notifications" && (
         <div className="card" style={{ maxWidth: 640 }}>

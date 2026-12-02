@@ -335,3 +335,9 @@
 .srcbar .srclink, .srcbar > a:last-child { margin-left: auto; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; font-size: .82rem; padding-right: 10px; } .srcbar > a.btn { margin-left: auto; text-decoration: none; padding-right: 18px; }
 .srcbar.empty { background: #fffdf6; border-color: #f3d28b; border-radius: 18px; padding: 10px 10px 10px 16px; }
 @media (max-width: 700px) { .srcbar { border-radius: 18px; } }
+
+.tgt-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; } .tgt-row div small { display: block; font-family: var(--font-mono); font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; color: var(--primary-semi-dark); } .tgt-row b { font-family: var(--font-heading); font-size: 1.5rem; letter-spacing: -.03em; } .tgt-row .arr { font-size: 1.4rem; color: var(--primary-semi-dark); }
+.gf-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; } @media (max-width: 700px) { .gf-row { grid-template-columns: 1fr; gap: 0; } }
+.gf-row .seg { display: flex; } .gf-row .seg button { flex: 1; }
+.gf-note { font-size: .84rem; background: var(--action-ultra-light); border-radius: 12px; padding: 10px 14px; line-height: 1.45; margin-top: 8px; }
+.gf-s { display: block; font-size: .8rem; color: var(--primary-dark); margin-top: 2px; }

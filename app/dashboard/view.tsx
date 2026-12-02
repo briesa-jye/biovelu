@@ -7,6 +7,7 @@ import { bodyComp, dataTypes, macroTargets, markers, sleepNights, status, status
 import { LineChart, Ring } from "@/components/charts";
 import { useToast } from "@/components/toast";
 import SourceBanner from "@/components/SourceBanner";
+import { fitnessLabels, kgToLb, useProfile } from "@/lib/profile";
 
 const steps = [
   { id: "bloods", t: "Upload your bloods", d: "Add a blood panel to see results next to your lab's range.", href: "/dashboard/uploads" },
@@ -22,6 +23,7 @@ const modules = [
 
 export default function Overview() {
   const { user } = useUser();
+  const [prof, , profReady] = useProfile();
   const toast = useToast();
   const [greet, setGreet] = useState("Welcome back");
   const [done, setDone] = useLocal<string[]>("onboarding", ["bloods"]);
@@ -67,6 +69,30 @@ export default function Overview() {
           </div>
         </div>
       )}
+
+      {profReady && prof.targetKg && prof.weightKg && (() => {
+        const imp = prof.units === "imperial";
+        const show = (kg: number) => `${imp ? Math.round(kgToLb(kg)) : Math.round(kg * 10) / 10} ${imp ? "lb" : "kg"}`;
+        const start = prof.startKg ?? prof.weightKg;
+        const total = start - prof.targetKg;
+        const pctW = total === 0 ? 100 : Math.max(4, Math.min(100, ((start - prof.weightKg) / total) * 100));
+        return (
+          <div className="p-grid g2" style={{ marginBottom: 16 }}>
+            <div className="card">
+              <div className="card-head"><h3>Your target</h3><Link href="/dashboard/settings#goals">Edit</Link></div>
+              <div className="tgt-row"><div><small>Now</small><b>{show(prof.weightKg)}</b></div><span className="arr">→</span><div><small>Goal</small><b>{show(prof.targetKg)}</b></div><div><small>By</small><b>{prof.timeframe}</b></div></div>
+              <div className="meter lime" style={{ marginTop: 16 }}><i style={{ width: `${pctW}%` }} /></div>
+              <small style={{ display: "block", marginTop: 8, color: "var(--primary-semi-dark)" }}>{Math.abs(prof.weightKg - prof.targetKg) < 0.05 ? "You are at your goal weight." : `${show(Math.abs(prof.weightKg - prof.targetKg))} to go`}</small>
+            </div>
+            <div className="card">
+              <div className="card-head"><h3>Your plan setup</h3><Link href="/dashboard/settings#goals">Edit</Link></div>
+              <div className="row-item"><span>Training</span><b>{prof.trainDays} days × {prof.sessionMins} min{prof.equipment ? ` · ${prof.equipment}` : ""}</b></div>
+              <div className="row-item"><span>Fitness</span><b>{fitnessLabels[prof.fitnessNow - 1]} → {fitnessLabels[prof.fitnessTarget - 1]}</b></div>
+              {prof.achieve.length > 0 && <div className="row-item"><span>Focus</span><b style={{ textAlign: "right", maxWidth: "60%" }}>{prof.achieve.slice(0, 2).join(", ")}{prof.achieve.length > 2 ? ` +${prof.achieve.length - 2}` : ""}</b></div>}
+            </div>
+          </div>
+        );
+      })()}
 
       <div className="modules">
         {modules.map((m) => (

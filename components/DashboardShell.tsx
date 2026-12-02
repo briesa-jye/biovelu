@@ -7,6 +7,7 @@ import { signOut, useUser } from "@/lib/auth";
 import { useLocal } from "@/lib/store";
 import { ToastProvider } from "@/components/toast";
 import CommandPalette from "@/components/CommandPalette";
+import { kgToLb, useProfile } from "@/lib/profile";
 
 const nav: [string, string, string][] = [
   ["Overview", "/dashboard", "M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"],
@@ -39,6 +40,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
   const [cmd, setCmd] = useState(false);
   const [bell, setBell] = useState(false);
   const [read, setRead] = useLocal<string[]>("notes-read", []);
+  const [prof, , profReady] = useProfile();
 
   useEffect(() => {
     if (ready && !user) router.replace("/signin");
@@ -74,7 +76,13 @@ export default function DashboardShell({ children }: { children: React.ReactNode
             ))}
           </nav>
           <div className="p-side-foot">
-            <div className="p-goal"><span className="eyebrow">Your goal</span><b>{user?.goal ?? "Longevity"}</b><div className="p-bar"><i style={{ width: "64%" }} /></div><small>64% of the way there</small></div>
+            <div className="p-goal"><span className="eyebrow">Your goal</span><b>{user?.goal ?? "Longevity"}</b>{(() => {
+              if (!profReady || !prof.targetKg || !prof.weightKg) return <small>Set a target in Settings</small>;
+              const start = prof.startKg ?? prof.weightKg; const total = start - prof.targetKg;
+              const pct = total === 0 ? 100 : Math.max(4, Math.min(100, ((start - prof.weightKg) / total) * 100));
+              const f = (kg: number) => `${prof.units === "imperial" ? Math.round(kgToLb(kg)) : Math.round(kg * 10) / 10}${prof.units === "imperial" ? " lb" : " kg"}`;
+              return <><div className="p-bar"><i style={{ width: `${pct}%` }} /></div><small>{f(prof.weightKg)} → {f(prof.targetKg)}</small></>;
+            })()}</div>
           </div>
         </aside>
         {open && <div className="p-scrim" onClick={() => setOpen(false)} />}

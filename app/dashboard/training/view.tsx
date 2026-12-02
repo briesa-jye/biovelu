@@ -4,6 +4,18 @@ import { sessions } from "@/lib/data";
 import { useLocal } from "@/lib/store";
 import { useToast } from "@/components/toast";
 import SourceBanner from "@/components/SourceBanner";
+import ExerciseDemo from "@/components/ExerciseDemo";
+import ExerciseModal from "@/components/ExerciseModal";
+import { demosFor, type Exercise } from "@/lib/exercises/data";
+
+function Thumb({ ex, onOpen }: { ex: Exercise; onOpen: () => void }) {
+  const [hover, setHover] = useState(false);
+  return (
+    <button className="ex-thumb" onClick={onOpen} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onFocus={() => setHover(true)} onBlur={() => setHover(false)} aria-label={`Watch how to do ${ex.name}`}>
+      <ExerciseDemo ex={ex} controls={false} play={hover} fixedT={hover ? undefined : ex.rest} />
+    </button>
+  );
+}
 
 function RestTimer() {
   const [left, setLeft] = useState(0);
@@ -26,6 +38,7 @@ function RestTimer() {
 
 export default function Training() {
   const toast = useToast();
+  const [watch, setWatch] = useState<Exercise[] | null>(null);
   const [todayIdx, setTodayIdx] = useState(-1);
   const [day, setDay] = useState(0);
   const [done, setDone] = useLocal<Record<string, boolean>>("ex-done", {});
@@ -76,6 +89,7 @@ export default function Training() {
                     {done[key(e.name)] && <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7.2l2.6 2.6L11 4.4" stroke="#080808" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>}
                   </button>
                   <div style={{ textDecoration: done[key(e.name)] ? "line-through" : "none", opacity: done[key(e.name)] ? 0.55 : 1 }}><b>{e.name}</b>{e.note && <small>{e.note}</small>}</div>
+                  {demosFor(e.name).length > 0 ? <Thumb ex={demosFor(e.name)[0]} onOpen={() => setWatch(demosFor(e.name))} /> : <span />}
                   <span className="sets">{e.sets}</span>
                   <span className="ld">{e.load}</span>
                 </div>
@@ -91,6 +105,7 @@ export default function Training() {
           )}
         </div>
       </div>
+      {watch && <ExerciseModal options={watch} onClose={() => setWatch(null)} />}
       <p className="disc">Training suggestions are general guidance. Stop if you feel pain, dizziness or unwell, and check with your doctor before starting a new programme if you have a medical condition.</p>
     </>
   );

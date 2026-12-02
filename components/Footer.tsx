@@ -38,7 +38,7 @@ export function Cta() {
 
 export function Footer() {
   const cols = [
-    ["Platform", [["Upload & sync", "/#platform"], ["Biomarker library", "/#platform"], ["Meal plans", "/#platform"], ["Workout plans", "/#platform"], ["Clinical Intelligence (in development)", "/#modules"]]],
+    ["Platform", [["Upload & sync", "/#platform"], ["Biomarker library", "/#platform"], ["Meal plans", "/#platform"], ["Workout plans", "/#platform"], ["Meet Velu", "/#platform"], ["Clinical Intelligence (in development)", "/#modules"]]],
     ["Goals", [["Longevity", "/signup"], ["Fat loss", "/signup"], ["Muscle & strength", "/signup"], ["Endurance", "/signup"], ["All goals", "/#goals"]]],
     ["Company", [["About", "/#faq"], ["Pricing", "/pricing"], ["Science", "/#science"], ["Journal", "/#resources"], ["Sign up", "/signup"]]],
     ["Resources", [["FAQ", "/#faq"], ["Data sources", "/#science"], ["Security", "/#faq"], ["Contact", "/signup"]]],

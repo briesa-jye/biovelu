@@ -578,3 +578,27 @@ img, svg { display: block; max-width: 100%; }
 .dd-foot .done { background: var(--primary); color: #fff; } .dd-foot .done:hover { background: #222 !important; }
 .su-form .dd, .set-form .dd { margin-top: 2px; }
 @media (max-width: 640px) { .dd-menu { max-width: calc(100vw - 40px); } }
+
+/* Date picker */
+.dp-menu { width: 308px; padding: 14px 14px 8px; max-width: calc(100vw - 40px); }
+.dp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+.dp-title { display: flex; gap: 4px; } .dp-title button { border: 0; background: none; font: inherit; font-family: var(--font-heading); font-weight: 600; font-size: 1.02rem; letter-spacing: -.01em; padding: 6px 10px; border-radius: 10px; cursor: pointer; color: var(--primary); } .dp-title button:hover { background: var(--primary-ultra-light); }
+.dp-nav { display: flex; gap: 4px; } .dp-nav button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e4e5df; background: #fff; display: grid; place-items: center; cursor: pointer; color: var(--primary); } .dp-nav button:hover:not(:disabled) { background: var(--primary); color: #fff; border-color: var(--primary); } .dp-nav button:disabled { opacity: .3; cursor: default; }
+.dp-dow { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-family: var(--font-mono); font-size: .68rem; color: var(--primary-semi-dark); margin-bottom: 4px; } .dp-dow span { padding: 6px 0; }
+.dp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.dp-grid button { aspect-ratio: 1; border: 0; background: none; border-radius: 50%; font: inherit; font-size: .88rem; color: var(--primary); cursor: pointer; display: grid; place-items: center; transition: background .12s; }
+.dp-grid button:hover:not(:disabled):not(.sel) { background: var(--primary-ultra-light); }
+.dp-grid button.out { color: #a9aca0; } .dp-grid button:disabled { color: #d2d4cc; cursor: default; }
+.dp-grid button.today:not(.sel) { box-shadow: inset 0 0 0 1.5px var(--primary); font-weight: 600; }
+.dp-grid button.cur:not(.sel) { background: var(--action-light); }
+.dp-grid button.sel { background: var(--primary); color: #fff; font-weight: 700; }
+.dp-pick { display: grid; gap: 6px; padding: 4px 0 8px; } .dp-pick.m { grid-template-columns: repeat(3, 1fr); } .dp-pick.y { grid-template-columns: repeat(4, 1fr); max-height: 232px; overflow-y: auto; }
+.dp-pick button { border: 0; background: none; border-radius: 12px; padding: 12px 0; font: inherit; font-size: .9rem; cursor: pointer; color: var(--primary); } .dp-pick button:hover:not(:disabled) { background: var(--primary-ultra-light); } .dp-pick button.sel { background: var(--primary); color: #fff; font-weight: 600; } .dp-pick button:disabled { color: #d2d4cc; cursor: default; }
+
+/* Exercise demonstrations */
+.xd { background: linear-gradient(180deg, #f9ffe5, #eef7ce); border-radius: 18px; overflow: hidden; position: relative; }
+.xd svg { display: block; width: 100%; height: auto; max-height: 100%; }
+.xd-bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: rgba(255,255,255,.7); backdrop-filter: blur(8px); border-top: 1px solid rgba(8,8,8,.06); }
+.xd-play { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--primary); color: #fff; display: grid; place-items: center; flex: none; cursor: pointer; }
+.xd-scrub { flex: 1; accent-color: #080808; min-width: 0; }
+.xd-speeds { display: flex; gap: 2px; background: rgba(8,8,8,.07); border-radius: 99px; padding: 2px; } .xd-speeds button { border: 0; background: none; padding: 5px 10px; border-radius: 99px; font: inherit; font-size: .74rem; font-weight: 600; cursor: pointer; color: var(--primary-dark); } .xd-speeds button.on { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,.15); }

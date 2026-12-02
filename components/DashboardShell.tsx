@@ -17,7 +17,7 @@ const nav: [string, string, string][] = [
   ["Nutrition", "/dashboard/nutrition", "M6 3v7a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-3 5-3 8h3v10"],
   ["Training", "/dashboard/training", "M4 12h3M17 12h3M7 8v8M17 8v8M7 12h10"],
   ["Sleep", "/dashboard/sleep", "M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"],
-  ["Coach", "/dashboard/coach", "M4 5h16v11H9l-5 4z"],
+  ["Velu", "/dashboard/velu", "M4 5h16v11H9l-5 4z"],
   ["Settings", "/dashboard/settings", "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2L10 21h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"],
 ];
 const tabs = ["/dashboard", "/dashboard/biomarkers", "/dashboard/nutrition", "/dashboard/training"];

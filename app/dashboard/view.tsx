@@ -13,11 +13,11 @@ const steps = [
   { id: "bloods", t: "Upload your bloods", d: "Add a blood panel to see results next to your lab's range.", href: "/dashboard/uploads" },
   { id: "wearable", t: "Connect a wearable", d: "Sync Whoop, Garmin, Fitbit, Oura or Apple Health.", href: "/dashboard/integrations" },
   { id: "plan", t: "Review your meal plan", d: "Check this week's meals and targets.", href: "/dashboard/nutrition" },
-  { id: "coach", t: "Ask the wellness coach", d: "Try asking what a marker measures.", href: "/dashboard/coach" },
+  { id: "coach", t: "Say hello to Velu", d: "Ask what a marker measures, or what to eat today.", href: "/dashboard/velu" },
 ];
 const modules = [
   { n: "Health Intelligence", s: "Active", d: "Collect, organise and explain your health data.", on: true },
-  { n: "AI Wellness Coach", s: "Active", d: "Nutrition, training, sleep and lifestyle coaching for your goals.", on: true },
+  { n: "AI Wellness Coach", s: "Active", d: "Meet Velu: nutrition, training, sleep and lifestyle coaching for your goals.", on: true },
   { n: "Clinical Intelligence", s: "In development", d: "Advanced interpretation. Will launch only after regulatory assessment.", on: false },
 ];
 
@@ -134,7 +134,7 @@ export default function Overview() {
       <div className="p-grid g-main" style={{ marginTop: 16 }}>
         <div className="p-grid" style={{ alignContent: "start" }}>
           <div className="card">
-            <div className="card-head"><h3>Habits to focus on this week</h3><Link href="/dashboard/coach">Ask the coach</Link></div>
+            <div className="card-head"><h3>Habits to focus on this week</h3><Link href="/dashboard/velu">Ask Velu</Link></div>
             <div className="prio">
               {wellnessFocus.map((p, i) => (
                 <Link href={p.href} key={p.id}>

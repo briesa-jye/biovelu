@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import AuthShell from "@/components/AuthShell";
 import Dropdown, { MultiDropdown } from "@/components/Dropdown";
+import DatePicker from "@/components/DatePicker";
 import { nameFromEmail, saveUser } from "@/lib/auth";
 import {
   achieveChoices, cmToFtIn, emptyProfile, fitnessLabels, ftInToCm, goalChoices, lbToKg, paceInfo, timeframes, trainingChoices, useProfile, kgToLb,
@@ -118,7 +119,7 @@ function Flow() {
     try {
       localStorage.setItem("biovelu:connections", "[]");
       localStorage.setItem("biovelu:connections-seeded", "true");
-      ["onboarding", "onboarding-hide", "source-prefs", "eaten", "bought", "ex-done", "sess-done", "coach-chat"].forEach((k) => localStorage.removeItem(`biovelu:${k}`));
+      ["onboarding", "onboarding-hide", "source-prefs", "eaten", "bought", "ex-done", "sess-done", "velu-chat"].forEach((k) => localStorage.removeItem(`biovelu:${k}`));
     } catch {}
     saveUser({ name: resolvedName, email: email || "member@biovelu.com", goal: goals[0] ?? "Longevity" });
     router.push("/dashboard");
@@ -152,7 +153,7 @@ function Flow() {
             <label htmlFor="p">Password</label>
             <input id="p" type="password" autoComplete="new-password" placeholder="Create a password" value={pw} onChange={(e) => setPw(e.target.value)} />
             <div className="su-row">
-              <div><label htmlFor="dob">Date of birth</label><input id="dob" type="date" value={dob} onChange={(e) => setDob(e.target.value)} autoComplete="bday" /></div>
+              <div><label>Date of birth</label><DatePicker label="Date of birth" value={dob} onChange={setDob} maxToday startYear={1990} placeholder="Select your date of birth" /></div>
               <div>
                 <label>Sex</label>
                 <Dropdown label="Sex" value={sex} onChange={(v) => setSex(v as Profile["sex"])} placeholder="Select" options={[{ value: "female", label: "Female" }, { value: "male", label: "Male" }, { value: "unspecified", label: "Prefer not to say" }]} />

@@ -13,7 +13,7 @@ const Check = () => (
 );
 
 /** Shared open/close, outside-click, flip-up and keyboard behaviour. */
-function usePopover() {
+export function usePopover() {
   const [open, setOpen] = useState(false);
   const [up, setUp] = useState(false);
   const root = useRef<HTMLDivElement>(null);

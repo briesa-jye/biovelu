@@ -74,7 +74,7 @@ export const wellnessFocus = [
   { id: "wake", title: "Keep a steady wake time", body: "Your wake time varied by 70 minutes this week. A consistent time anchors your body clock.", tag: "Sleep", href: "/dashboard/sleep" },
   { id: "z2", title: "Get three zone 2 sessions in", body: "You completed 2 of 3 planned easy aerobic sessions last week.", tag: "Training", href: "/dashboard/training" },
   { id: "prot", title: "Spread protein across the day", body: "Most of your protein lands at dinner. Your plan spreads it across four meals.", tag: "Nutrition", href: "/dashboard/nutrition" },
-  { id: "steps", title: "Add a short walk after dinner", body: "Your step count dips in the evening. A 10-minute walk is an easy habit to add.", tag: "Activity", href: "/dashboard/coach" },
+  { id: "steps", title: "Add a short walk after dinner", body: "Your step count dips in the evening. A 10-minute walk is an easy habit to add.", tag: "Activity", href: "/dashboard/velu" },
 ];
 
 export const dataTypes = [
@@ -210,7 +210,7 @@ export const sleepProtocol = [
 ];
 
 export const coachSeed = [
-  { who: "coach", text: "Hi! I'm your AI wellness coach. I can explain what a marker measures, help you plan meals, training and sleep around your goals, and suggest questions to take to your doctor. I can't diagnose or interpret your results medically." },
+  { who: "coach", text: "Hi, I'm Velu, your AI wellness coach. I can explain what a marker measures, help you plan meals, training and sleep around your goals, and suggest questions to take to your doctor. I can't diagnose or interpret your results medically." },
 ];
 export const coachReplies: [RegExp, string][] = [
   [/ferritin|iron/i, "Ferritin is a protein that stores iron, and labs often use it as an indicator of iron stores. Your result of 24 ng/mL is shown as below the example laboratory range of 30 to 300. I can't tell you what that means for you, so it's worth discussing with your GP, who can consider your history and decide whether any follow-up is needed. Things that can generally influence it include dietary iron, blood loss, absorption and inflammation."],
